@@ -2,7 +2,7 @@
 
 **Status baseline** · Resmi
 
-**Fase aktif** · 04 — Knowledge Consolidation · Awaiting Project Owner Review
+**Fase aktif** · 05 — Governance & Living Documentation · In Progress
 
 Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab empat repository permanen, dan bukti yang diperlukan untuk menutup setiap fase. Komitmen arsitektur di bawah sudah disepakati. Implementasi dan kesiapan operasionalnya dinilai melalui verifikasi pada fase terkait.
 
@@ -13,8 +13,8 @@ Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab e
 | 01 — Workspace Initialization | Completed | Keempat repository organisasi dan sumber legacy tersedia di workspace. Struktur, remote, branch, dan status Git telah diperiksa. |
 | 02 — Knowledge Discovery & Audit | Completed | Inventaris, evolusi proyek, kondisi implementasi, konflik, knowledge gaps, dan keputusan terbuka tercatat dalam [Knowledge Discovery & Audit](KNOWLEDGE_AUDIT.md). |
 | 03 — Architecture & Feasibility | Completed | Pada 14 Desember 2026, Project Owner menyetujui [Architecture Baseline v1.0](ARCHITECTURE_BASELINE.md) serta penanganan dan pembagian lingkup seluruh blocker. Rilis produksi masih no-go. |
-| 04 — Knowledge Consolidation | Awaiting Project Owner Review | 04.1–04.5 mencakup pemetaan, dua pilot, rekonsiliasi 12 domain, disposition enam repo legacy, penyelarasan README/dokumen teknis, enam penelusuran dari checkout bersih, dan dua putaran cross-validation. Penerimaan cakupan, penunjukan pemilik domain, dan akses bahan terbatas menunggu Project Owner. [Penerimaan Fase 04](knowledge/penerimaan-fase-04.md) · [Open Decisions](OPEN_DECISIONS.md) |
-| 05 — Governance & Living Documentation | Planned | Kepemilikan, review, dan cara memperbarui dokumentasi diterapkan. Pemeriksaan dampak dokumentasi menjadi bagian dari Definition of Done. |
+| 04 — Knowledge Consolidation | Completed | Pada 14 Desember 2026 Project Owner menerima cakupan 04.1–04.5 yang telah divalidasi. Seluruh keputusan terbuka dan batas akses tetap mengikuti syaratnya. [Penerimaan Fase 04](knowledge/penerimaan-fase-04.md) · [Open Decisions](OPEN_DECISIONS.md) |
+| 05 — Governance & Living Documentation | In Progress | Instruksi repo, context discovery, Definition of Done, pemeliharaan dokumentasi, koordinasi dan review diterapkan serta diuji dengan simulasi perubahan dan onboarding. [Kriteria Fase 05](#fase-05--governance--living-documentation) |
 | 06 — Environment & Agent Portability | Planned | Setup pengembangan, skills tingkat repository, dan konfigurasi MCP yang diperlukan dapat direproduksi pada lingkungan yang didukung. |
 | 07 — Quality & Release Engineering | Planned | Satu pipeline rilis terpadu memvalidasi input, merakit artefak production, dan membuktikan alur deployment serta pemulihan dengan otomasi deterministik. |
 | 08 — Validation & Legacy Decommissioning | Planned | Hasil migrasi dan keterlacakan sumber divalidasi. Repository legacy diarsipkan setelah validasi selesai dan pengarsipan disetujui. |
@@ -44,6 +44,13 @@ Audit merekam titik awal fase ini. Architecture Baseline mencatat hasil enam lap
 | Portabilitas lingkungan dan agent | Tentukan lingkungan yang didukung. Buktikan bahwa skills ditemukan dari repository yang tepat dan konfigurasi MCP yang diperlukan dapat direproduksi tanpa menyalin kredensial atau bergantung pada path mesin tertentu. |
 
 Project Owner menutup review Fase 03 pada 14 Desember 2026. Konsolidasi pengetahuan dan pencatatan gap berjalan pada Fase 04. Setiap blocker teknis atau bisnis tetap mengikuti lingkup, penanggung jawab, dan syarat penutupannya sebelum pekerjaan yang bergantung padanya dimulai. [Blocker dan dampaknya](ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi)
+
+## Fase 05 — Governance & Living Documentation
+
+- `docs`, `frontend`, dan `backend` memiliki `AGENTS.md` di root. Agent dapat memperoleh aturan, pemilik, dokumen, source, dan tes yang relevan dari checkout repo yang tersedia.
+- Definition of Done mensyaratkan validasi, penilaian dampak dokumentasi, dan pembaruan sumber yang terdampak. Workflow menjangkau fitur, komponen, API, database, kebutuhan bisnis, dan keputusan arsitektur.
+- Review mengikuti tanggung jawab aktual. Perubahan lintas repo membawa pasangan revisi, urutan integrasi, dan bukti yang dapat dilanjutkan dari Git atau PR.
+- Simulasi mencakup perubahan komponen, fitur baru, perubahan API, perubahan keputusan bisnis, dan onboarding agent baru. Cross-validation akhir memeriksa konsistensi, efisiensi konteks, portabilitas discovery, dan beban pemeliharaan.
 
 ## Prioritas
 

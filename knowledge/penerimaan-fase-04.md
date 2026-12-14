@@ -1,8 +1,8 @@
 # Penerimaan Fase 04 · Knowledge Consolidation
 
-**14 Desember 2026 · Awaiting Project Owner Review**
+**14 Desember 2026 · Completed · Disetujui Project Owner**
 
-Pekerjaan konsolidasi dan validasi dokumentasi selesai untuk cakupan migration plan. Persetujuan Project Owner, konfirmasi approver domain, dan akses reviewer ke bahan terbatas masih terbuka. Status produk tetap mengikuti [gerbang B1–B7](../ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi).
+Project Owner menerima hasil konsolidasi dalam cakupan yang telah divalidasi. Seluruh keputusan terbuka, termasuk konfirmasi penanggung jawab domain dan akses reviewer ke bahan terbatas, tetap mengikuti syarat masing-masing. Status produk tetap mengikuti [Open Decisions](../OPEN_DECISIONS.md) dan [gerbang B1–B7](../ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi).
 
 ## Evaluasi acceptance criteria
 
@@ -12,7 +12,7 @@ Pekerjaan konsolidasi dan validasi dokumentasi selesai untuk cakupan migration p
 | **04.2 · Dua irisan** | Portal menelusuri FND-02 dari status pending hingga probe promosi sesi. Design menelusuri draft, estimasi, ACC, alokasi dan retry. Batas prototipe, PoC, development, fixture dan receipt tetap eksplisit. [Evaluasi pilot](evaluasi-pilot-04-2.md) |
 | **04.3 · Rekonsiliasi** | Cakupan bisnis dirujuk dari catatan per alur. UX, arsitektur/rilis, dan workflow dirujuk ke dokumen pemilik. Perbedaan izin, URL, profil route, layout, hasil uji, dan data mempunyai rujukan serta jalur keputusan. Persetujuan arsitektur dirujuk ke baseline. Aturan bisnis tanpa persetujuan yang dapat ditelusuri tetap usulan. Inventaris lokal memuat disposition per path. [Disposition](../KNOWLEDGE_MIGRATION_PLAN.md#disposition-legacy) · [Register](../OPEN_DECISIONS.md) |
 | **04.4 · Navigasi dan teknis** | Enam skenario dapat diselesaikan dari checkout bersih dengan membuka konteks terkait. README pusat menautkan dokumen repo pemilik. Link relatif, anchor, path dan rentang baris pada pin diperiksa. Remote `production` belum mengiklankan ref saat diperiksa. Runbook dan catatan rilis dimiliki `docs` di Fase 07. Pemeriksaan batas deployment-only pada tree kandidat menunggu artefak dan manifest. [Pembagian repo](../ARCHITECTURE_BASELINE.md#1-keputusan-arsitektur-yang-disetujui) |
-| **04.5 · Penerimaan dan tindak lanjut** | Dua putaran review dilakukan. Risiko dan pekerjaan tersisa ditautkan ke keputusan serta fase pemilik. Penerimaan cakupan oleh Project Owner masih menunggu. [Master Plan](../MASTER_PLAN.md#fase-pengembangan) |
+| **04.5 · Penerimaan dan tindak lanjut** | Dua putaran review dilakukan. Project Owner menerima cakupan yang tervalidasi pada 14 Desember 2026. Risiko dan pekerjaan tersisa mengikuti keputusan serta fase pemilik. [Master Plan](../MASTER_PLAN.md#fase-pengembangan) |
 
 ## Enam penelusuran dari checkout bersih
 
@@ -59,7 +59,7 @@ Review berikutnya menerima arsitektur pengetahuan, navigasi, ownership, dan alig
 
 | Fase | Pemilik, dampak dan syarat penutupan |
 |---|---|
-| **05 · Governance** | Project Owner, pemilik repo dan pemilik proses mengonfirmasi reviewer/pemilik domain dan akses berizin, menerima cakupan, serta menerapkan review dampak dokumentasi pada DoD. Kebijakan bisnis belum dapat dipromosikan sebelum persetujuan dan bukti per klaim. [KD-01](../OPEN_DECISIONS.md#kd-01--penanggung-jawab-review) |
+| **05 · Governance** | Terapkan review dampak dokumentasi pada DoD dan gunakan pemilik substansi yang berwenang pada tiap perubahan. Konfirmasi reviewer/pemilik domain dan akses bahan terbatas tetap mengikuti KD-01. Promosi kebijakan bisnis tetap memerlukan persetujuan dan bukti per klaim. [KD-01](../OPEN_DECISIONS.md#kd-01--penanggung-jawab-review) |
 | **06 · Environment** | Pemilik environment serta repo membuktikan setup dari task Cloud baru, akses checkout, build/preview dan kebutuhan workflow. [KD-11](../OPEN_DECISIONS.md#kd-11--profil-cloud-dan-workflow-agent) |
 | **07 · Quality & Release** | Frontend/backend membuktikan checkout aktif dan pasangan kontrak, integrasi provider berizin, serta kriteria UAT slice terpilih. Release Owner/Operations bersama pemilik host memverifikasi runtime web/CLI, engine target, lockfile kandidat, artefak, smoke HTTPS, aktivasi dan restore. Buat runbook dan bukti di `docs`. Keputusan KD-02–KD-07, KD-09–KD-10 dan KD-12–KD-17 berlaku sesuai dependensi slice. [Gerbang B2–B7](../ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi) |
 | **08 · Validasi legacy** | Pemilik data menetapkan clean start, arsip atau impor dan bukti rekonsiliasi per domain. Project Owner menyetujui pengarsipan setelah keterlacakan, hasil penggunaan data dan akses diverifikasi. [KD-08](../OPEN_DECISIONS.md#kd-08--data-legacy) · [Disposition](../KNOWLEDGE_MIGRATION_PLAN.md#disposition-legacy) |

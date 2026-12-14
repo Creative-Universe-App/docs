@@ -16,7 +16,7 @@ Review Fase 04 memetakan bukti dan jalur keputusan pada KD-01–17. Akses penelu
 
 Project Owner bersama pemilik repo perlu mengonfirmasi penanggung jawab yang benar-benar memegang substansi untuk domain dalam cakupan. Catat nama orang/tim yang dapat mereview, menyetujui dan memastikan pembaca berwenang memiliki akses. [Pemetaan per domain](KNOWLEDGE_MIGRATION_PLAN.md#cakupan-dan-sumber-acuan) · [Status akses dan pemilik](KNOWLEDGE_MIGRATION_PLAN.md#akses-dan-pemilik-yang-masih-perlu-dikonfirmasi)
 
-**Dampak dan penyelesaian.** Konsolidasi dan enam penelusuran selesai dengan peran pemilik terpetakan. Project Owner menerima cakupan setelah meninjau bukti dan menunjuk reviewer berwenang. Konfirmasi akses bahan privat per reviewer sebelum menerima klaim yang bergantung padanya. Fase 05 menerapkan penugasan review dan DoD.
+**Dampak dan penyelesaian.** Project Owner menerima cakupan konsolidasi yang tervalidasi pada 14 Desember 2026. Penunjukan reviewer domain yang berwenang dan konfirmasi akses bahan privat per reviewer tetap terbuka. Kedua syarat berlaku sebelum menerima klaim yang bergantung padanya. Fase 05 menerapkan penugasan review dan DoD. [Penerimaan Fase 04](knowledge/penerimaan-fase-04.md)
 
 ### KD-02 — Cakupan pilot dan UAT
 
