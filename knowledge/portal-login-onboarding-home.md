@@ -59,6 +59,10 @@ Route Portal development memerlukan profil Laravel lokal, loopback, SQLite, sesi
 | **Bukti historis · persetujuan lewat HTTP** | Setelah Admin dev menyetujui pemohon `pending`, sesi pemohon membuka Home sebagai `creative_designer` dan cookie terbatas lama ditolak. Transisi otomatis di browser setelah keputusan belum dibuktikan. Probe pembanding mode production memberi 404 JSON pada endpoint Portal yang diuji. [Laporan PoC](../feasibility/FRONTEND_BACKEND_INTEGRATION.md#bukti-poc-terisolasi) |
 | **Bukti historis · M1-ACCEPT** | Receipt melaporkan regresi lokal SQLite 150 tes/3.826 asersi dan 68 migrasi, termasuk G01 dengan provider sintetis dan katalog lokal. Penerimaan penuh M1 masih terbuka. [Receipt lokal][receipt] |
 
+## Setelah onboarding · lifecycle akun
+
+**Usulan · FND-03.** Cakupan profil, perangkat, suspend/resume, perpindahan, resign dan reaktivasi memerlukan izin yang mengikuti status terkini. Review pemilik proses menentukan relasi delegasi, serah tugas, pemulihan dan histori yang dapat dibaca. Tes development memeriksa pencabutan sesi saat suspend, prasyarat resign/reaktivasi dan scope reviewer. [PRD Fondasi][lifecycle-prd] · [Route lifecycle][lifecycle-routes] · [Tes onboarding dan lifecycle][be-onboarding-test] · [KD-03–05](../OPEN_DECISIONS.md#kd-03--sesi-dan-pemulihan-akun)
+
 ## Keputusan terbuka dan bukti yang dibutuhkan
 
 - **Identitas dan akun.** Pemilik Doran, IT Security dan pemilik kebijakan perlu mengesahkan ID stabil, atribut termasuk nama, provisioning dan kegagalan provider, serta lifecycle sesi/perangkat dan recovery. Bukti berikutnya adalah kontrak provider dan uji resmi berizin. [KD-03](../OPEN_DECISIONS.md#kd-03--sesi-dan-pemulihan-akun) · [KD-06](../OPEN_DECISIONS.md#kd-06--kontrak-identitas-doran)
@@ -96,3 +100,6 @@ Route Portal development memerlukan profil Laravel lokal, loopback, SQLite, sesi
 [be-rejections]: https://github.com/Creative-Universe-App/backend/blob/138ab9eb030a872b414cf22fce128c2196834b97/database/migrations/2026_12_05_091700_extend_portal_onboarding.php
 [be-schema-sessions]: https://github.com/Creative-Universe-App/backend/blob/138ab9eb030a872b414cf22fce128c2196834b97/database/migrations/0001_01_01_000000_create_users_table.php
 [be-schema-devices]: https://github.com/Creative-Universe-App/backend/blob/138ab9eb030a872b414cf22fce128c2196834b97/database/migrations/2026_12_05_090200_create_local_portal_session_schema.php
+
+[lifecycle-prd]: https://github.com/anjskurniawan/project-notes/blob/011b0c728b13b98bea858f3bf149eafaf258fc7b/Creative%20Universe/PRD%20Creative%20Universe.md#fondasi-portal-dan-main-app
+[lifecycle-routes]: https://github.com/Creative-Universe-App/backend/blob/138ab9eb030a872b414cf22fce128c2196834b97/routes/web.php#L85-L132

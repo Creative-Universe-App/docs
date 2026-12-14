@@ -10,10 +10,10 @@ Irisan ini mengikuti pengajuan Design internal reguler, dari draft milik Pengord
 |---|---|
 | **Disetujui · arsitektur** | Server memeriksa izin per aksi/objek. Frontend dan backend mengunci serta menguji kontrak Design baca/tulis sebelum integrasi rilis. [Architecture Baseline](../ARCHITECTURE_BASELINE.md#komunikasi-akses-dan-kontrak) |
 | **Usulan · draft dan DES-01** | Simpan draft privat yang boleh belum lengkap dan bisa dipulihkan setelah login ulang tanpa membuat task. Tinjau ulang kategori, kecocokan Designer, brief, referensi, serta target otomatis atau tanggal manual. Submit yang diulang menghasilkan satu task, dengan status Menunggu Pemeriksaan Brief. [PRD 0.1][prd-design] · [Blueprint draft][notes-draft] · [Blueprint submit][notes-submit] |
-| **Usulan · DES-01 dan DES-02** | Estimasi kedua mode memperhitungkan brief yang sedang diperiksa. Saat brief dikembalikan, Pengorder memperbaiki task yang sama. ACC memakai versi brief terkini dan revalidasi target, lalu mengalokasikan kuota, membuka grup task, dan memasukkan pekerjaan ke antrean. PRD mengusulkan 7 jam efektif Senin–Jumat, 5 jam Sabtu, dan nol pada hari libur. Kuadran, kalender, SLA kategori, dan jatah revisi perlu dikonfirmasi untuk penggunaan resmi. [PRD 0.1][prd-design] · [Alur Design][notes-design] · [Matriks kuadran][notes-quadrant] |
+| **Usulan · DES-01 dan DES-02** | Estimasi kedua mode memperhitungkan brief yang sedang diperiksa. Saat brief dikembalikan, Pengorder memperbaiki task yang sama. ACC memakai versi brief terkini dan revalidasi target, lalu mengalokasikan kuota, membuka grup task, dan memasukkan pekerjaan ke antrean. Kuadran, kalender, SLA kategori, dan jatah revisi perlu dikonfirmasi untuk penggunaan resmi. [PRD 0.1][prd-design] · [Alur Design][notes-design] · [Matriks kuadran][notes-quadrant] |
 | **Usulan · batas DES-03 dan MAIN-02** | Simpan durasi SLA kategori saat ACC. Jam SLA resmi dimulai ketika Designer mulai bekerja. Grup diskusi terbentuk sekali saat brief di-ACC dan akses mengikuti peserta serta izin pengawasan. [PRD 0.1][prd-design] · [PRD Fondasi dan Main App][prd-main] · [Alur Design][notes-design] |
 
-Blueprint merujuk SOP.DSI.CRP.02 Rev.00 bagian 8. Jejak rujukannya tersedia di blueprint. Pengesahan aturan produk Design dan pemetaan ke SOP perlu pemeriksaan pemilik proses terhadap salinan SOP yang berwenang. [Alur Design][notes-design] · [KD-13](../OPEN_DECISIONS.md#keputusan-modul)
+Pengesahan aturan produk Design dan pemetaan ke SOP yang dirujuk blueprint memerlukan pemeriksaan pemilik proses terhadap salinan yang berwenang. [Alur Design][notes-design] · [KD-13](../OPEN_DECISIONS.md#keputusan-modul)
 
 ## Aktor dan izin
 
@@ -61,6 +61,12 @@ FE-08 menggambarkan tanggal manual libur/tidak layak. API development memakai li
 | **Terimplementasi · tes API fixture** | Fixture Design membuktikan estimasi, revalidasi manual, serta ACC SQLite yang bertumpang tindih menghasilkan satu alokasi/grup. Tes eksekusi fixture memberi bukti batas setelah ACC, termasuk start dan review internal sebelum penyerahan pertama. Hasil berlaku pada jalur fixture dan tabel yang terpisah. [Fixture Design Request][be-fixture-test] · [Fixture Design Execution][be-execution-test] |
 | **Bukti historis · M1-ACCEPT** | Receipt G03 dan regresi suite melaporkan penerimaan lokal SQLite untuk alur Design development. Bukti browser terintegrasi, parameter resmi dan verifikasi operasi Design pada target belum tersedia pada sumber pilot. [Receipt lokal][receipt] · [Gerbang backend](../feasibility/BACKEND_PRODUCTION_READINESS.md#p0--gerbang-rilis) |
 
+## Setelah ACC · eksekusi, review, dan serah terima
+
+**Usulan · DES-03–06.** Alur pasca-ACC memisahkan pekerjaan Designer, review internal, review Pengorder, revisi dan serah terima. Usulan membedakan revisi pada tugas yang sama dari pengganti yang memerlukan keputusan baru. Aturan prioritas, interupsi, reassign, eksternal, Big Project dan milestone memerlukan pengesahan pemilik Design. [PRD 0.1][prd-design] · [Blueprint pasca-ACC][notes-detail] · [KD-13](../OPEN_DECISIONS.md#keputusan-modul)
+
+**Bukti implementasi.** Route development mencakup waktu kerja, review, reassign, pengganti, jeda, pembatalan dan pekerjaan khusus. Tes fixture memeriksa SLA berakhir setelah review internal dan penyerahan pertama, revisi minor, rating ketika pengganti menutup tugas asal, dan histori kapasitas saat reassign. Gunakan tests sesuai profilnya. UI eksekusi dan kontrak rilis mengikuti KD-07. [Route eksekusi][execution-routes] · [Skema waktu kerja][work-schema] · [Tes eksekusi][be-execution-test]
+
 ## Keputusan terbuka dan bukti yang dibutuhkan
 
 - **Aturan Design.** Pemilik proses mengesahkan kategori, kualifikasi Designer, mapping kuadran, SLA dan revisi, kalender/libur, kapasitas serta wewenang ACC/pengawasan. Verifikasi skenario target otomatis/manual dan perubahan kapasitas sebelum ACC dengan data yang disetujui. [KD-04](../OPEN_DECISIONS.md#kd-04--matriks-otorisasi-dan-hierarki) · [KD-13](../OPEN_DECISIONS.md#keputusan-modul)
@@ -100,3 +106,7 @@ FE-08 menggambarkan tanggal manual libur/tidak layak. API development memakai li
 [be-return-test]: https://github.com/Creative-Universe-App/backend/blob/138ab9eb030a872b414cf22fce128c2196834b97/tests/Feature/DevelopmentPortalOnboardingTest.php#L1237-L1316
 [be-fixture-test]: https://github.com/Creative-Universe-App/backend/blob/138ab9eb030a872b414cf22fce128c2196834b97/tests/Feature/FixtureDesignRequestTest.php
 [be-execution-test]: https://github.com/Creative-Universe-App/backend/blob/138ab9eb030a872b414cf22fce128c2196834b97/tests/Feature/FixtureDesignExecutionTest.php
+
+[notes-detail]: https://github.com/anjskurniawan/project-notes/tree/45a4c75e7d2504975b339b231a325783196f50b0/Creative%20Universe/ODCS/Design/Detail%20Task%20Design
+[execution-routes]: https://github.com/Creative-Universe-App/backend/blob/138ab9eb030a872b414cf22fce128c2196834b97/routes/web.php#L226-L286
+[work-schema]: https://github.com/Creative-Universe-App/backend/blob/138ab9eb030a872b414cf22fce128c2196834b97/database/migrations/2026_12_06_093200_create_portal_design_work_tracking.php
