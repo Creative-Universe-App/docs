@@ -2,7 +2,7 @@
 
 **Status baseline** · Resmi
 
-**Fase aktif** · 06 — Environment & Agent Portability · Verifikasi dari perangkat pemilik dan resume Cloud masih terbuka
+**Fase terakhir diselesaikan** · 06 — Environment & Agent Portability · Diterima bersyarat dengan keterbatasan terdokumentasi
 
 Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab empat repository permanen, dan bukti yang diperlukan untuk menutup setiap fase. Komitmen arsitektur di bawah sudah disepakati. Implementasi dan kesiapan operasionalnya dinilai melalui verifikasi pada fase terkait.
 
@@ -15,7 +15,7 @@ Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab e
 | 03 — Architecture & Feasibility | Completed | Pada 14 Desember 2026, Project Owner menyetujui [Architecture Baseline v1.0](ARCHITECTURE_BASELINE.md) serta penanganan dan pembagian lingkup seluruh blocker. Rilis produksi masih no-go. |
 | 04 — Knowledge Consolidation | Completed | Pada 14 Desember 2026 Project Owner menerima cakupan 04.1–04.5 yang telah divalidasi. Seluruh keputusan terbuka dan batas akses tetap mengikuti syaratnya. [Penerimaan Fase 04](knowledge/penerimaan-fase-04.md) · [Open Decisions](OPEN_DECISIONS.md) |
 | 05 — Governance & Living Documentation | Completed | Project Owner menerima hasil Fase 05 pada 14 Desember 2026. Instruksi pada tiga repo, Definition of Done, workflow lintas repo, lima skenario dan cross-validation telah divalidasi. [Penerimaan Fase 05](knowledge/penerimaan-fase-05.md) |
-| 06 — Environment & Agent Portability | In Progress | Task Cloud published membuktikan reuse dependensi, bootstrap SQLite, health check setelah restart, aktivasi runtime eksplisit, `NODE_USE_ENV_PROXY=1`, dan lookup Spectrum via stdio. Portal HTTP `3000` terkonfigurasi dan frontend lulus di loopback. Pemeriksaan preview dari perangkat pemilik dan syarat penutupan lainnya masih terbuka. [Pemeriksaan akhir Fase 06](feasibility/CLOUD_ENVIRONMENT.md#pemeriksaan-akhir-fase-06) |
+| 06 — Environment & Agent Portability | Completed | Project Owner menerima Fase 06 secara bersyarat pada 14 Desember 2026 berdasarkan bukti Windows dan Codex Cloud Linux. Development aplikasi dapat dilanjutkan dengan environment yang tervalidasi. Verifikasi Cloud yang terbuka dilacak sebagai tindak lanjut operasional. [Penerimaan Fase 06](feasibility/CLOUD_ENVIRONMENT.md#penerimaan-project-owner) |
 | 07 — Quality & Release Engineering | Planned | Satu pipeline rilis terpadu memvalidasi input, merakit artefak production, dan membuktikan alur deployment serta pemulihan dengan otomasi deterministik. |
 | 08 — Validation & Legacy Decommissioning | Planned | Hasil migrasi dan keterlacakan sumber divalidasi. Repository legacy diarsipkan setelah validasi selesai dan pengarsipan disetujui. |
 
@@ -58,7 +58,7 @@ Hasil eksekusi, bukti setiap skenario serta pekerjaan yang mengikuti fase pemili
 
 - Frontend memiliki baseline Node/npm, instalasi dari lockfile dan panduan preview. Backend memiliki baseline PHP/Composer, profil SQLite per checkout dan langkah recovery yang mempertahankan state lokal.
 - Discovery `spectrum-audit` dari root frontend terbukti melalui Codex CLI di Linux dan Windows. Server Adobe mengembalikan halaman `Button` lewat stdio dengan binding proxy dari Cloud. Katalog native task yang mulai dari `/workspace` belum memunculkan skill Adobe atau MCP proyek. Jalur yang tersedia mencakup baca skill dari checkout, lookup stdio, serta dokumentasi resmi Adobe dan tipe dari paket terkunci. [Bukti dan fallback](feasibility/CLOUD_ENVIRONMENT.md#pemeriksaan-akhir-fase-06)
-- Masukkan fase ke `Awaiting Project Owner Review` setelah checklist pilot wajib terpenuhi. Project Owner memverifikasi preview privat dari perangkat pemilik, pengaturan privacy dan startup environment serta resume task pertama, lalu menilai penerimaan batas discovery native. [Checklist pilot Codex Cloud](feasibility/CLOUD_ENVIRONMENT.md#checklist-pilot-codex-cloud)
+- Verifikasi operasional masih terbuka untuk discovery native Cloud atas skill dan MCP, aktivasi runtime otomatis, Private HTTP Preview dari perangkat pemilik, privasi environment, dan resume task Cloud pertama. Development aplikasi dapat memakai aktivasi eksplisit, lookup stdio atau referensi Adobe, serta preview loopback sesuai bukti yang tersedia. [Checklist pilot Codex Cloud](feasibility/CLOUD_ENVIRONMENT.md#checklist-pilot-codex-cloud)
 
 ## Prioritas
 
