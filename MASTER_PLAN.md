@@ -2,7 +2,7 @@
 
 **Status baseline** · Resmi
 
-**Fase aktif** · 05 — Governance & Living Documentation · Awaiting Project Owner Review
+**Fase aktif** · 06 — Environment & Agent Portability · In Progress
 
 Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab empat repository permanen, dan bukti yang diperlukan untuk menutup setiap fase. Komitmen arsitektur di bawah sudah disepakati. Implementasi dan kesiapan operasionalnya dinilai melalui verifikasi pada fase terkait.
 
@@ -14,8 +14,8 @@ Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab e
 | 02 — Knowledge Discovery & Audit | Completed | Inventaris, evolusi proyek, kondisi implementasi, konflik, knowledge gaps, dan keputusan terbuka tercatat dalam [Knowledge Discovery & Audit](KNOWLEDGE_AUDIT.md). |
 | 03 — Architecture & Feasibility | Completed | Pada 14 Desember 2026, Project Owner menyetujui [Architecture Baseline v1.0](ARCHITECTURE_BASELINE.md) serta penanganan dan pembagian lingkup seluruh blocker. Rilis produksi masih no-go. |
 | 04 — Knowledge Consolidation | Completed | Pada 14 Desember 2026 Project Owner menerima cakupan 04.1–04.5 yang telah divalidasi. Seluruh keputusan terbuka dan batas akses tetap mengikuti syaratnya. [Penerimaan Fase 04](knowledge/penerimaan-fase-04.md) · [Open Decisions](OPEN_DECISIONS.md) |
-| 05 — Governance & Living Documentation | Awaiting Project Owner Review | Instruksi pada tiga repo, discovery sesuai scope, Definition of Done dan workflow lintas repo sudah diterapkan. Lima skenario dan cross-validation akhir memenuhi kriteria untuk review. [Penerimaan Fase 05](knowledge/penerimaan-fase-05.md) |
-| 06 — Environment & Agent Portability | Planned | Setup pengembangan, skills tingkat repository, dan konfigurasi MCP yang diperlukan dapat direproduksi pada lingkungan yang didukung. |
+| 05 — Governance & Living Documentation | Completed | Project Owner menerima hasil Fase 05 pada 14 Desember 2026. Instruksi pada tiga repo, Definition of Done, workflow lintas repo, lima skenario dan cross-validation telah divalidasi. [Penerimaan Fase 05](knowledge/penerimaan-fase-05.md) |
+| 06 — Environment & Agent Portability | In Progress | Setup pengembangan, skills tingkat repository, dan konfigurasi MCP yang diperlukan dapat direproduksi pada lingkungan yang didukung. |
 | 07 — Quality & Release Engineering | Planned | Satu pipeline rilis terpadu memvalidasi input, merakit artefak production, dan membuktikan alur deployment serta pemulihan dengan otomasi deterministik. |
 | 08 — Validation & Legacy Decommissioning | Planned | Hasil migrasi dan keterlacakan sumber divalidasi. Repository legacy diarsipkan setelah validasi selesai dan pengarsipan disetujui. |
 
