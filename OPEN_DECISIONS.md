@@ -1,10 +1,12 @@
 # Creative Universe — Open Decisions
 
-**Register aktif · Diinisialisasi pada Fase 04.1, 14 Desember 2026**
+**Register aktif · Diperiksa pada Fase 04.5, 14 Desember 2026**
 
 Entri di bawah mencatat keputusan yang masih terbuka untuk cakupan sekarang. Prioritas berlaku pada pekerjaan yang disebut di bagian dampak. Peran approver mengikuti tanggung jawab substansi. Penunjukan orang atau tim dilacak lewat KD-01. Persetujuan Architecture Baseline v1.0 membuka Fase 04 dan menetapkan penanganan B1–B7. Status gerbang teknis dirawat pada [Architecture Baseline §5](ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi). [Cakupan dan provenance](KNOWLEDGE_MIGRATION_PLAN.md)
 
 Saat memutuskan entri, catat aturan atau pilihan yang disetujui, approver, tanggal/revisi, sumber terpin dan bukti yang diperlukan. Tautkan dokumen pemilik serta kerja yang dibuka. Untuk keputusan bersyarat atau ditunda, catat lingkup yang berlaku, kondisi pemicu dan pekerjaan yang masih tertahan. Perbarui aturan yang disahkan di dokumen domain atau repo pemilik. Gunakan ID `OD-xx` sebagai rujukan ke [antrean historis backend][legacy-od].
+
+Review Fase 04 memetakan bukti dan jalur keputusan pada KD-01–17. Akses penelusuran public terverifikasi dari checkout bersih. Materi internal dan sumber privat memerlukan review berizin. Keputusan bidang dan gerbang rilis tetap mengikuti bukti penutupan masing-masing. [Penerimaan Fase 04](knowledge/penerimaan-fase-04.md)
 
 ## Fondasi dan integrasi
 
@@ -14,7 +16,7 @@ Saat memutuskan entri, catat aturan atau pilihan yang disetujui, approver, tangg
 
 Project Owner bersama pemilik repo perlu mengonfirmasi penanggung jawab yang benar-benar memegang substansi untuk domain dalam cakupan. Catat nama orang/tim yang dapat mereview, menyetujui dan memastikan pembaca berwenang memiliki akses. [Pemetaan per domain](KNOWLEDGE_MIGRATION_PLAN.md#cakupan-dan-sumber-acuan) · [Status akses dan pemilik](KNOWLEDGE_MIGRATION_PLAN.md#akses-dan-pemilik-yang-masih-perlu-dikonfirmasi)
 
-**Dampak dan penyelesaian.** Review bukti 04.2 dapat dimulai. Promosi dan penerimaan klaim yang bergantung pada penunjukan atau akses menunggu konfirmasi per domain dan sumber.
+**Dampak dan penyelesaian.** Konsolidasi dan enam penelusuran selesai dengan peran pemilik terpetakan. Project Owner menerima cakupan setelah meninjau bukti dan menunjuk reviewer berwenang. Konfirmasi akses bahan privat per reviewer sebelum menerima klaim yang bergantung padanya. Fase 05 menerapkan penugasan review dan DoD.
 
 ### KD-02 — Cakupan pilot dan UAT
 
@@ -62,7 +64,7 @@ Pemilik Doran dan IT Security menyetujui otorisasi sandbox, ID stabil, atribut, 
 
 Project Owner bersama pemilik frontend/backend memutuskan `/` atau `/home` untuk Home produk, pola detail runtime (path tetap dengan query atau slug yang memerlukan dukungan host), dan state layar untuk Login → Onboarding → Home, logout serta Design baca/tulis. Backend mengusulkan path/metode, schema, status/error, retry/idempotensi, kontrol akses dan alur CSRF. Frontend menguji konsumsi kontrak pada revisi yang kompatibel. [Perbedaan wireframe dan prototipe](KNOWLEDGE_MIGRATION_PLAN.md#konflik-duplikasi-dan-materi-historis) · [Arah komunikasi/kontrak](ARCHITECTURE_BASELINE.md#komunikasi-akses-dan-kontrak)
 
-**Dampak dan penyelesaian.** Penguncian URL, integrasi resmi dan rilis Portal menunggu keputusan atas rute/state, kontrak terpin serta smoke yang membuktikan alur, error dan penolakan akses. Gerbang checkout aktif B2 dan provider B3 tetap membutuhkan bukti masing-masing.
+**Dampak dan penyelesaian.** Penguncian URL, integrasi resmi dan rilis Portal menunggu keputusan atas rute/state, kontrak terpin serta smoke yang membuktikan alur, error dan penolakan akses. Untuk keputusan Home, rekonsiliasi dua opsi dari publikasi baseline, `/` pada prototipe atau `/home` pada wireframe. Pilihan arah URL dan detail runtime memengaruhi tautan langsung, redirect sesi, dan aturan host. Tutup dengan kontrak terpin dan smoke pada pasangan revisi sesuai B2–B3.
 
 ## Data, operasi dan environment
 
@@ -103,7 +105,7 @@ Penanggung jawab environment dan pemilik repo memilih akses checkout, profil set
 | ID dan status | Keputusan dan approver | Dampak dan syarat penyelesaian |
 |---|---|---|
 | **KD-12** · Terbuka sesuai slice · B7 · OD-09 | Pemilik proses Portal/Helpdesk dan pemilik layanan menetapkan katalog Home, status aktivasi vs visibilitas, handoff/reopen tiket, histori chat setelah alih tugas, audiens event dan opsi delivery. Pilihan retensi atau layanan mengikuti KD-10. [Blueprint Main App][main-app] | Aktivasi perilaku terkait menunggu ruang lingkup yang sah, aturan akses dan tes penerima/lifecycle pada skenario yang dipilih. |
-| **KD-13** · Terbuka sesuai slice · B7 · OD-10 | Pemilik proses Design menetapkan kategori–kuadran–SLA–jatah revisi, kategori tanpa mapping, kalender/libur, kapasitas, reassign dan cakupan pekerjaan eksternal/Big Project. [Blueprint Design][notes-design] · [Receipt lokal][legacy-receipt] | Konfigurasi produksi, estimasi, ACC dan penerimaan parameter Design menunggu aturan resmi dan verifikasi dengan kalender/kategori yang disetujui. Mesin development memiliki konfigurasi sintetis. |
+| **KD-13** · Terbuka sesuai slice · B7 · OD-10 | Pemilik proses Design menetapkan kategori–kuadran–SLA–jatah revisi, kategori tanpa mapping, kalender/libur, kapasitas, reassign dan cakupan pekerjaan eksternal/Big Project. [Blueprint Design][notes-design] · [Receipt lokal][legacy-receipt] | Konfigurasi produksi, estimasi, ACC dan penerimaan parameter Design menunggu aturan resmi dan verifikasi dengan kalender/kategori yang disetujui. Mesin development memiliki konfigurasi sintetis. Tetapkan apakah target manual wajib jatuh pada hari kerja atau cukup layak menurut hasil perencanaan. Pilihan ini menentukan validasi API dan date picker; buktikan libur, target mustahil dan penolakan untuk konfigurasi yang disetujui. |
 | **KD-14** · Terbuka sesuai slice · B7 · OD-11 | Pemilik proses Foto/Video menetapkan PIC, delegasi, agenda, keputusan kuota dan periode, serta distribusi file/publikasi. [Blueprint Produksi][notes-av] | Aktivasi tahap, kuota atau distribusi yang bergantung padanya menunggu persetujuan pemilik dan contoh penerimaan pada alur pilot. |
 | **KD-15** · Terbuka sesuai slice · B7 · OD-12 | Pemilik proses Creative Space dan pemilik data HRD menetapkan sumber jabatan/availability, cakupan showcase, formula/rubrik, presensi, histori, PDF dan bukti ODCS. [Blueprint Creative Space][notes-creative] · [Receipt lokal][legacy-receipt] | Penilaian, publikasi dan penerimaan bukti nyata menunggu rumus dan data berizin yang diverifikasi. Receipt membuktikan rubrik dan presensi sintetis pada batas development. |
 | **KD-16** · Terbuka sesuai slice · B7 · OD-13 | Pemilik proses dan data Retail menetapkan kode cabang, kasus ambigu, otoritas pencatatan ACC, audiens event, periode pembanding dan ambang performa. [Blueprint Retail][notes-retail] · [Receipt lokal][legacy-receipt] | Master cabang, histori, laporan dan event menunggu keputusan data serta uji penerimaan hasil dan izin. |

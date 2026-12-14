@@ -29,3 +29,4 @@ Mulai di sini untuk menelusuri kebutuhan produk, keputusan lintas repository, im
 
 - **Disetujui** mengikuti lingkup persetujuan pada Master Plan, Architecture Baseline, atau decision record repo pemilik. **Usulan** mengikuti PRD, blueprint, dan wireframe. **Terbuka** mengikuti ID KD dan syarat penutupan. [Master Plan](MASTER_PLAN.md) · [Architecture Baseline](ARCHITECTURE_BASELINE.md) · [Open Decisions](OPEN_DECISIONS.md)
 - **Implementasi** mengikuti kode dan tes pada pin. **Bukti historis** seperti receipt atau PoC berlaku pada revisi serta lingkungan yang disebut. Peta migrasi memuat provenance, pemilik substansi, disposition dan batas akses. [Knowledge Migration Plan](KNOWLEDGE_MIGRATION_PLAN.md) · [Knowledge Audit](KNOWLEDGE_AUDIT.md) · [Laporan feasibility](feasibility/)
+- Untuk review Fase 04, buka hasil penelusuran, acceptance criteria dan tindak lanjut. [Penerimaan Fase 04](knowledge/penerimaan-fase-04.md)

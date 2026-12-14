@@ -2,7 +2,7 @@
 
 **Status baseline** · Resmi
 
-**Fase aktif** · 04 — Knowledge Consolidation
+**Fase aktif** · 04 — Knowledge Consolidation · Awaiting Project Owner Review
 
 Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab empat repository permanen, dan bukti yang diperlukan untuk menutup setiap fase. Komitmen arsitektur di bawah sudah disepakati. Implementasi dan kesiapan operasionalnya dinilai melalui verifikasi pada fase terkait.
 
@@ -13,7 +13,7 @@ Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab e
 | 01 — Workspace Initialization | Completed | Keempat repository organisasi dan sumber legacy tersedia di workspace. Struktur, remote, branch, dan status Git telah diperiksa. |
 | 02 — Knowledge Discovery & Audit | Completed | Inventaris, evolusi proyek, kondisi implementasi, konflik, knowledge gaps, dan keputusan terbuka tercatat dalam [Knowledge Discovery & Audit](KNOWLEDGE_AUDIT.md). |
 | 03 — Architecture & Feasibility | Completed | Pada 14 Desember 2026, Project Owner menyetujui [Architecture Baseline v1.0](ARCHITECTURE_BASELINE.md) serta penanganan dan pembagian lingkup seluruh blocker. Rilis produksi masih no-go. |
-| 04 — Knowledge Consolidation | In Progress | 04.1 dan 04.2 selesai. [README Knowledge Base](README.md) mengindeks pilot Fondasi Portal dan ODCS Design. [Evaluasi 04.2](knowledge/evaluasi-pilot-04-2.md) mencatat batas bukti, gap dan pola yang direkomendasikan untuk 04.3. Berikutnya rekonsiliasi dan review pemilik sebelum promosi per domain. [Execution plan Fase 04](ARCHITECTURE_BASELINE.md#execution-plan-fase-04--knowledge-consolidation) · [Knowledge Migration Plan](KNOWLEDGE_MIGRATION_PLAN.md) · [Open Decisions](OPEN_DECISIONS.md) |
+| 04 — Knowledge Consolidation | Awaiting Project Owner Review | 04.1–04.5 mencakup pemetaan, dua pilot, rekonsiliasi 12 domain, disposition enam repo legacy, penyelarasan README/dokumen teknis, enam penelusuran dari checkout bersih, dan dua putaran cross-validation. Penerimaan cakupan, penunjukan pemilik domain, dan akses bahan terbatas menunggu Project Owner. [Penerimaan Fase 04](knowledge/penerimaan-fase-04.md) · [Open Decisions](OPEN_DECISIONS.md) |
 | 05 — Governance & Living Documentation | Planned | Kepemilikan, review, dan cara memperbarui dokumentasi diterapkan. Pemeriksaan dampak dokumentasi menjadi bagian dari Definition of Done. |
 | 06 — Environment & Agent Portability | Planned | Setup pengembangan, skills tingkat repository, dan konfigurasi MCP yang diperlukan dapat direproduksi pada lingkungan yang didukung. |
 | 07 — Quality & Release Engineering | Planned | Satu pipeline rilis terpadu memvalidasi input, merakit artefak production, dan membuktikan alur deployment serta pemulihan dengan otomasi deterministik. |
