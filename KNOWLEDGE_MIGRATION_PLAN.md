@@ -2,7 +2,7 @@
 
 **Fase 04 · Pemetaan dan disposition · 14 Desember 2026**
 
-Konsolidasi mencakup arah proyek, aturan produk, keputusan lintas sistem, rujukan implementasi, dan bukti penerimaan. Peta ini memakai [Knowledge Audit](KNOWLEDGE_AUDIT.md) sebagai titik awal dan memilih sumber yang diperlukan untuk penerimaan Fase 04. [Architecture Baseline v1.0](ARCHITECTURE_BASELINE.md) menetapkan batas kerja dan [Open Decisions](OPEN_DECISIONS.md) memuat keputusan yang masih aktif. Konsolidasi 04.3 memetakan materi dan mempertahankan status setiap klaim. Promosi aturan bisnis memerlukan review substansi dan bukti persetujuan.
+Konsolidasi mencakup arah proyek, aturan produk, keputusan lintas sistem, rujukan implementasi, dan bukti penerimaan. Peta ini memakai [Knowledge Audit](KNOWLEDGE_AUDIT.md) sebagai titik awal dan memilih sumber yang diperlukan untuk penerimaan Fase 04. [Architecture Baseline v1.0](ARCHITECTURE_BASELINE.md) menetapkan batas kerja dan [Open Decisions](OPEN_DECISIONS.md) memuat keputusan yang masih aktif. Konsolidasi 04.3 memetakan materi dan mempertahankan status setiap klaim. Promosi aturan bisnis memerlukan review substansi dan bukti persetujuan. Koreksi substantif menjadikan catatan domain sebagai rujukan kerja mandiri untuk kebutuhan, state, izin dan desain pengujian yang dapat diterbitkan. Pin legacy mendukung provenance dan review histori.
 
 ## Cakupan dan sumber acuan
 
@@ -28,7 +28,7 @@ Artefak dalam cakupan berupa dokumen, referensi source dan test, serta bukti ter
 | Jenis klaim | Sumber otoritatif dan syarat penggunaan |
 |---|---|
 | Arah, arsitektur dan pembagian repo | Master Plan mengatur komitmen dan status fase. Architecture Baseline mengatur rincian arsitektur serta cakupan blocker. Keputusan pengganti memerlukan catatan persetujuan di `docs`. |
-| Kebutuhan, izin bisnis dan parameter operasional | Satu halaman domain di `docs` untuk aturan yang disahkan oleh pemilik proses/data, dengan ID kebutuhan, tanggal/revisi, pin dan bukti persetujuan. PRD dan Guidebook adalah sumber intent dan usulan per klaim. Register menyimpan materi yang masih perlu diputuskan. |
+| Kebutuhan, izin bisnis dan parameter operasional | Satu halaman domain di `docs` untuk aturan yang disahkan oleh pemilik proses/data, dengan ID kebutuhan, tanggal/revisi, pin dan bukti persetujuan. Catatan domain menampung usulan yang direkonsiliasi dengan PRD/Guidebook dan menautkan provenance. Gunakan register untuk klaim yang masih perlu diputuskan. |
 | UI yang disetujui dan UI aktual | Project Context serta decision record berstatus disetujui untuk mandat atau standar frontend. App Router, source, config dan hasil uji terpin untuk perilaku aktual pada revisi tersebut. URL produk lintas sistem memerlukan persetujuan produk bersama frontend/backend. |
 | Kontrak, akses runtime dan skema | Kontrak yang diterima dan dipelihara `backend` berwenang atas antarmuka yang disepakati. Sampai tersedia, route, middleware, controller, layanan akses, migrations dan test terpin menunjukkan perilaku snapshot dalam cakupan fixture/development masing-masing. Frontend memegang tipe konsumen. Doran dan pemilik katalog memegang kontrak serta data referensi resmi. |
 | Penerimaan dan kondisi lingkungan | Gunakan bukti yang cocok dengan klaim. Wireframe menunjukkan usulan UX, fixture menunjukkan skenario sintetis, receipt menunjukkan penerimaan lokal, PoC menunjukkan kelayakan terisolasi. Status staging/produksi memerlukan verifikasi aktual, manifest dan record penerimaan di `docs` yang merujuk revisi, lingkungan, waktu dan approver. |
@@ -75,7 +75,7 @@ Enam laporan dalam [tree feasibility][feasibility-pin] menjadi sumber bukti per 
 
 ## Disposition legacy
 
-Disposition berlaku pada kelompok path di pin pada [tabel provenance](#provenance-dan-akses-sumber). Inventaris per path dan perbedaan kebijakan yang perlu direview tersedia dalam bahan review lokal untuk Project Owner. Path atau isi privat tetap mengikuti izin sumber.
+Disposition berlaku pada kelompok path di pin pada [tabel provenance](#provenance-dan-akses-sumber). Cakupan dan disposition aman berikut disimpan di repo ini agar checkout bersih membawa konteks review. Akses sumber terbatas mengikuti izin pemilik materi.
 
 | Sumber | Materi dalam cakupan dan disposition |
 |---|---|
@@ -87,6 +87,37 @@ Disposition berlaku pada kelompok path di pin pada [tabel provenance](#provenanc
 | Aplikasi Laravel awal · privat | Riwayat skema awal dipertahankan pada sumber berizin untuk analisis KD-08. Data pemetaan rinci dan provenance privat ditahan dari output public. |
 
 Sumber legacy dipertahankan di tempat. Peta ini meliputi dokumen, referensi source/test dan bukti yang terpilih pada cakupan di atas. File data mentah, rahasia, lampiran belum ditelaah dan generated files mengikuti [batas audit](KNOWLEDGE_AUDIT.md#11-audit-coverage-dan-limitations). Validasi penggunaan data dan keputusan pengarsipan mengikuti Fase 08.
+
+### Cakupan migrasi substantif per keluarga sumber
+
+Perbandingan tree Markdown terpin menghasilkan 182 path logis project-notes dan Guidebook setelah prefiks disetarakan. Kolom angka masing-masing menunjukkan pasangan identik, pasangan dengan blob berbeda, dan tambahan project-notes. Blob berbeda tetap dipertahankan pada pin asal untuk verifikasi histori. Status usulan, keputusan UX, konflik dan bukti teknis dibawa sesuai jenis klaim.
+
+| Keluarga | Identik / Berbeda / Tambahan | Tujuan kerja dan disposition |
+|---|---:|---|
+| Root produk, PRD, konsep rehearsal, README | 1 / 1 / 2 | Tujuan, role, ketergantungan, urutan UAT dan kriteria lintas modul dibawa ke [arah produk](knowledge/arah-produk-dan-pilot.md). Scope konsep yang disepakati, aturan antrean dan metrik rehearsal dibawa ke [Design](knowledge/odcs-design-eksekusi-dan-revisi.md#rehearsal-design-yang-disepakati). README lama dan jalur pembacaan lama menjadi histori. |
+| Fondasi Portal | 1 / 6 / 0 | Form/status, grant, profil, lifecycle, rotasi, anomali sesi dan penolakan dalam [alur onboarding](knowledge/portal-login-onboarding-home.md) dan [lifecycle akun](knowledge/portal-akses-dan-lifecycle-akun.md). Perbedaan reviewer rutin tetap pada KD-04. Kontrak provider berizin tetap terbatas. |
+| Main App | 0 / 8 / 1 | Home/dashboard, Settings, kondisi kosong/gagal, otorisasi, komunikasi, audience event dan dukungan berada di [Main App](knowledge/main-app.md) dan [komunikasi](knowledge/main-app-komunikasi-dan-dukungan.md). Demo, terminal, dan polling lama dipertahankan sebagai histori profil masing-masing. |
+| ODCS root | 0 / 1 / 0 | New Request bercabang ke [Design](knowledge/odcs-design-draft-submit-acc.md) dan [Video/Foto](knowledge/odcs-video-foto.md), lalu histori pekerjaan menjadi [bukti Assessment](knowledge/creative-space.md#bukti-odcs-akses-rapor-dan-penerimaan). |
+| ODCS Design | 4 / 16 / 0 | Draft, brief, kategori, kandidat, deadline dan versi pada [pengajuan](knowledge/odcs-design-draft-submit-acc.md). Kapasitas, urutan, timer, review, pengecualian, output, revisi, special work, histori dan handoff pada [eksekusi](knowledge/odcs-design-eksekusi-dan-revisi.md). Nilai katalog/SOP resmi tertahan. |
+| ODCS Video dan Foto | 0 / 6 / 2 | Penugasan, state, dua ACC, versi, agenda, kuota simbolik, revisi, penyimpanan dan handoff di [Video/Foto](knowledge/odcs-video-foto.md). Label lama dan konflik alur revisi dicatat. Kuota, akun, lead time dan lokasi file nyata tertahan. |
+| Creative Space | 0 / 4 / 1 | Cakupan direktori, periode parsial, rubrik simbolik, hitungan bukti, batch, versi rapor, PDF, role dan histori di [Creative Space](knowledge/creative-space.md). Bobot dan presensi terbatas. |
+| Retail Store | 0 / 5 / 0 | Identifikasi cabang, agenda/tahap, KV/vendor/CC, rekonsiliasi status, rumus progres/performa dan kasus gagal di [Retail Store](knowledge/retail-store.md). Katalog cabang/vendor dan transaksi nyata terbatas. |
+| Form | 0 / 4 / 0 | Tipe, validasi dan logika, preview dan publish, retry/versi basi, edit, retensi, izin respons dan CSV di [Form](knowledge/form.md). Nilai jawaban atau kontak nyata dikecualikan. |
+| Skema dan ERD | 12 / 41 / 9 | Invariant skema, versi, relasi dan mapping dijelaskan di [kontrak dan data](knowledge/kontrak-dan-data-legacy.md), dengan detail migration aktif di backend. Definisi historis per tabel tetap verifikasi histori. Dump dan provenance skema privat tertahan. |
+| Tampilan | 15 / 28 / 0 | Alur, status layar, perbedaan rute, dan izin yang memengaruhi produk dibawa ke Fondasi/Main App/Design. Tampilan aktif tetap di [frontend][ui-system], feature notes dan keputusan repo pemilik. Asset, inventaris alat dan dashboard lama tetap histori, termasuk rancangan yang belum terverifikasi. |
+| Teknis dan Pengujian | 0 / 4 / 2 | Kriteria perilaku dan edge case pada catatan domain serta [UAT lintas modul](knowledge/arah-produk-dan-pilot.md#handoff-pengujian-lintas-modul). Hosting aktif memakai [baseline](ARCHITECTURE_BASELINE.md) dan [gerbang cPanel](feasibility/CPANEL_COMPATIBILITY.md). Hasil terminal/probe lama tetap bukti historis dan data uji nyata tertahan. |
+| Draft eksplorasi | 7 / 1 / 0 | Keputusan yang muncul kembali pada blueprint/current owner doc ditelusuri di note terkait. Pertanyaan yang belum selesai mengikuti register. Eksplorasi tampilan dan alternatif lama disimpan di sumber sebagai histori. |
+
+Untuk empat repo legacy lainnya, disposition tetap mengikuti tabel sebelumnya. Route tree, receipt, spec teknis dan riwayat lama mendukung penelusuran histori. Implementasi yang pernah disalin memakai repo organisasi sebagai sumber aktif. Topik arsitektur/rilis dan governance/agent tetap menggunakan baseline, feasibility dan panduan repo pemilik yang telah diterima. Catatan agent/operasi dari legacy hanya pembanding historis. Status Cloud mengikuti KD-11 dan Fase 06.
+
+### Materi yang ditahan dari repo public
+
+| Materi | Apa yang tersedia di docs | Penutupan dan akses |
+|---|---|---|
+| Kredensial, token, detail endpoint/provider internal, recovery operator, host dan lokasi penyimpanan | Kontrak konseptual, pemeriksaan akses/failure dan bukti sintetis. Rahasia maupun data mentah tidak disalin. | Pemilik provider/IT Security dan Release Owner memberi kontrak atau prosedur pada kanal berizin. KD-03, KD-06, KD-09. |
+| Identitas, kontak dan presensi orang, respons Form, dump, lampiran, data vendor/cabang/transaksi dan file mentah | Struktur atribut, aturan otorisasi dan metode rekonsiliasi. Contoh memakai data buatan. | Pemilik data memberi dataset dan skema lama privat hanya bila tugas memerlukannya. KD-05, KD-08, KD-10, KD-15–17. |
+| SOP internal, katalog dan mapping kategori operasional, kalender dan parameter SLA/retensi, daftar akun serta kuota produksi, tarif penilaian/presensi dan grade | State, jenis keputusan, relasi, aturan simbolik, dan contoh sintetis. Status aturan resmi tetap di register. | Pemilik domain meninjau sumber berizin sebelum memasang parameter resmi atau memberi persetujuan. KD-03, KD-10, KD-13–16. |
+| Bukti privat, file terenkripsi, rancangan/lampiran yang belum ditelaah | Kategori dan alasan disposition. Tidak digunakan sebagai pembuktian atas klaim aktif. | Pemilik sumber memverifikasi isi serta scope akses bila bukti itu diperlukan. KD-01 dan gate domain terkait. |
 
 ## Urutan kerja dan dependensi
 

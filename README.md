@@ -1,15 +1,15 @@
 # Creative Universe Knowledge Base
 
-Mulai di sini untuk menelusuri kebutuhan produk, keputusan lintas repository, implementasi, dan bukti penerimaan. Status produksi mengikuti [gerbang Architecture Baseline](ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi).
+Mulai dari catatan alur untuk kebutuhan, izin, state, edge case, dan acceptance criteria. Lanjutkan ke source dan tes di repo aktif untuk perilaku pada revisi tertentu. Rujukan legacy dipakai untuk provenance, verifikasi historis, atau materi yang aksesnya terbatas. Status produksi mengikuti [gerbang Architecture Baseline](ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi).
 
 ## Alur produk
 
 | Pertanyaan | Catatan |
 |---|---|
 | Bagaimana menentukan cakupan pilot, kriteria UAT dan penerimaan? | [Arah produk dan pilot](knowledge/arah-produk-dan-pilot.md) |
-| Siapa dapat masuk, menyetujui onboarding, atau membuka Home? | [Fondasi Portal · Login → Onboarding → Home](knowledge/portal-login-onboarding-home.md) |
-| Bagaimana Home, dashboard, Messages, Notifications dan Support berhubungan? | [Main App](knowledge/main-app.md) |
-| Kapan brief Design masuk antrean, kapan SLA berjalan, dan bagaimana pekerjaan diserahterimakan? | [ODCS Design](knowledge/odcs-design-draft-submit-acc.md) |
+| Siapa dapat masuk, menyetujui onboarding, atau membuka Home? | [Login → Onboarding → Home](knowledge/portal-login-onboarding-home.md) · [Izin, sesi, dan lifecycle akun](knowledge/portal-akses-dan-lifecycle-akun.md) |
+| Bagaimana Home, dashboard, Messages, Notifications dan Support berhubungan? | [Home dan dashboard](knowledge/main-app.md) · [Percakapan, notifikasi, dan tiket](knowledge/main-app-komunikasi-dan-dukungan.md) |
+| Kapan brief Design masuk antrean, kapan SLA berjalan, dan bagaimana pekerjaan diserahterimakan? | [Draft → Submit → ACC](knowledge/odcs-design-draft-submit-acc.md) · [Antrean, SLA, dan revisi](knowledge/odcs-design-eksekusi-dan-revisi.md) |
 | Siapa meninjau brief atau moodboard dan menerima hasil produksi? | [ODCS Video dan Foto](knowledge/odcs-video-foto.md) |
 | Bagaimana histori profil dan bukti pekerjaan masuk ke rapor? | [Creative Space](knowledge/creative-space.md) |
 | Bagaimana cabang, timeline pembukaan, tugas KV dan performa terhubung? | [Retail Store](knowledge/retail-store.md) |
@@ -28,5 +28,5 @@ Mulai di sini untuk menelusuri kebutuhan produk, keputusan lintas repository, im
 ## Keputusan, bukti, dan histori
 
 - **Disetujui** mengikuti lingkup persetujuan pada Master Plan, Architecture Baseline, atau decision record repo pemilik. **Usulan** mengikuti PRD, blueprint, dan wireframe. **Terbuka** mengikuti ID KD dan syarat penutupan. [Master Plan](MASTER_PLAN.md) · [Architecture Baseline](ARCHITECTURE_BASELINE.md) · [Open Decisions](OPEN_DECISIONS.md)
-- **Implementasi** mengikuti kode dan tes pada pin. **Bukti historis** seperti receipt atau PoC berlaku pada revisi serta lingkungan yang disebut. Peta migrasi memuat provenance, pemilik substansi, disposition dan batas akses. [Knowledge Migration Plan](KNOWLEDGE_MIGRATION_PLAN.md) · [Knowledge Audit](KNOWLEDGE_AUDIT.md) · [Laporan feasibility](feasibility/)
+- **Implementasi** mengikuti kode dan tes pada pin. **Bukti historis** seperti receipt atau PoC berlaku pada revisi serta lingkungan yang disebut. Peta migrasi memuat cakupan per sumber, disposition, dan daftar materi yang ditahan dari repo public. [Knowledge Migration Plan](KNOWLEDGE_MIGRATION_PLAN.md) · [Knowledge Audit](KNOWLEDGE_AUDIT.md) · [Laporan feasibility](feasibility/)
 - Untuk review Fase 04, buka hasil penelusuran, acceptance criteria dan tindak lanjut. [Penerimaan Fase 04](knowledge/penerimaan-fase-04.md)

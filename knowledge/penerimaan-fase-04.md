@@ -38,6 +38,23 @@ Penelusuran ini menguji navigasi dokumen oleh pelaksana, source dan link dari cl
 | Maintainability | Tempatkan aturan alur di catatan terkait, detail teknis bersama source, dan keputusan yang belum sah di satu register. | Perubahan Navbar cukup lewat frontend, perubahan kontrak mulai dari backend dan konsumen, dan koreksi route tidak memerlukan salinan kontrak di pusat. |
 | Risiko kehilangan | Verifikasi 40 pasangan blob identik, 125 versi berbeda, 17 tambahan di project-notes dan kesetaraan tree backend legacy. | Periksa bahwa versi menyimpang dan receipt masih bisa ditemukan. Review disposition lokal menahan rincian internal serta pin privat. Persetujuan arsip tetap perlu validasi Fase 08. |
 
+## Koreksi substantif · kemandirian dari legacy
+
+Review berikutnya menerima arsitektur pengetahuan, navigasi, ownership, dan alignment teknis. Koreksi ini menyasar isi note domain dan penyimpanan disposition. Temuan review awal ialah jalur baca sudah ditemukan, tetapi beberapa detail yang dibutuhkan development hanya tersedia di blueprint legacy.
+
+| Risiko kehilangan yang ditemukan | Hasil koreksi | Gap yang masih dibatasi |
+|---|---|---|
+| Izin dan state tidak cukup untuk memutuskan langkah berikutnya | Lifecycle akun, hak per role/objek, akses sesi, antrean, komunikasi, dan tiket kini menyebut aktor, transisi dan penolakan. Persetujuan pemisahan view akun dan penempatan approval diberi lingkup UX dan tanggal sumber. | Role/slot, sesi, provider, katalog, retensi, alih kasus dan kontrak produk tetap mengikuti KD-03–07, KD-10 dan KD-12. |
+| Kronologi, kapasitas dan hasil kerja tersamar oleh nama status | Design menyimpan state, versi, kuota, waktu aktif/tunggu/jeda, SLA awal, reassign, urgent dan replacement. Video/Foto menyimpan keputusan tiap tahap, agenda, kuota, outcome dan konflik diagram/tabel. | Nilai nyata kategori, kalender, SOP, kuota serta distribusi tetap pada sumber berizin. Pilot produk dan aturan rilis perlu review KD-02/KD-13/KD-14. |
+| Rumus, akses versi dan atribusi tidak cukup untuk membangun QA | Assessment memuat interval aktif, rubrik simbolik, penerbitan/koreksi, scope PDF dan agregasi ODCS. Retail memuat penyebut progres, deadline, bucket batal serta akses. Form memuat versi immutable, logika cabang, idempotensi, retensi dan izin baca/ekspor. | Parameter HRD, data vendor/cabang, kebijakan Form publik dan data nyata masih mengikuti KD-08 dan KD-15–17. |
+| Rujukan disposition hanya bisa direview dari workspace asal | Peta repo menyimpan 182 path logis menurut 13 keluarga, disposition enam sumber, rujukan tujuan aktif, alasan penahanan dan syarat akses. Invariant data dan urutan uji impor tersedia di docs. | Verifikasi histori per path mengikuti pin. Bahan privat memerlukan reviewer berizin. Publikasi dan pengarsipan mengikuti keputusan pemilik. |
+
+### Validasi koreksi
+
+- **Putaran substansi.** Cocokkan kelompok sumber terpin, PRD dan blueprint dengan note tujuan. Periksa varian yang memengaruhi keputusan, termasuk reviewer rutin, batas antrean rehearsal, route prototipe vs produk, dan revisi Video. Pertahankan pembagi status kebutuhan, bukti development/fixture, histori dan persetujuan yang terbatas lingkup.
+- **Putaran kemandirian.** Mulai dari README pada checkout yang berisi `docs` tanpa repo legacy dan lampiran lokal. Telusuri 12 topik kerja, meliputi pilot, onboarding, akun, Home, komunikasi, Design submit, Design eksekusi, produksi, Assessment, Retail, Form dan data. Periksa bahwa perilaku, kondisi negatif dan keputusan lanjut dapat dibaca dari note aktif. Seluruh 12 topik dapat ditelusuri dari clone docs bersih. Pemeriksaan lintas repo menemukan nol tautan internal atau permalink rusak dalam set yang diperiksa. Cakupan 182 path logis cocok dengan inventaris tree sumber.
+- **Batas.** Penelusuran menilai dokumentasi. Build, feature tests dan UAT tidak dijalankan pada koreksi ini. Klaim implementasi tetap berasal dari source/test terpin. Baseline penerimaan Fase 04 dan gerbang produk dapat disetujui oleh pemilik yang berbeda sesuai lingkupnya. [Cakupan, disposition, dan materi tertahan](../KNOWLEDGE_MIGRATION_PLAN.md#cakupan-migrasi-substantif-per-keluarga-sumber)
+
 ## Tindak lanjut
 
 | Fase | Pemilik, dampak dan syarat penutupan |
