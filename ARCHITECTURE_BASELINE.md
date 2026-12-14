@@ -1,8 +1,8 @@
 # Creative Universe — Architecture Baseline
 
-**Fase 03 · 14 Desember 2026 · Menunggu review akhir Project Owner**
+**v1.0 · Approved · 14 Desember 2026 · Project Owner**
 
-Arsitektur **separate development, unified production** layak diteruskan berdasarkan build dan integrasi lokal. **Rilis produksi masih no-go.** Fase 04 tetap **Planned** dan dapat dimulai setelah review akhir Fase 03. Kesiapan produksi, Cloud, dan integrasi provider memiliki gerbang masing-masing. Pekerjaan konsolidasi dapat menelusuri bukti, mencatat pertanyaan terbuka, dan menerima materi yang sudah disahkan.
+Project Owner menyetujui baseline ini serta penanganan dan pembagian lingkup seluruh blocker pada 14 Desember 2026. Fase 03 selesai dan Fase 04 aktif. Arsitektur **separate development, unified production** layak diteruskan berdasarkan build dan integrasi lokal. **Rilis produksi masih no-go.** Kesiapan produksi, Cloud, dan integrasi provider tetap mengikuti gerbang pada §5. [Knowledge Migration Plan](KNOWLEDGE_MIGRATION_PLAN.md)
 
 Master Plan v1.0 menetapkan arah dan gerbang fase. Knowledge Audit merekam temuan discovery. Bukti teknis berasal dari enam laporan feasibility, terutama pada `frontend@c8254a4` dan `backend@138ab9e`. Saat baseline disusun, `docs` sudah berisi laporan dan `production/main` lokal belum memiliki commit. Hasil eksperimen mengikuti revisi dan lingkungan pada laporan sumber. [Master Plan v1.0](MASTER_PLAN.md) · [Knowledge Audit](KNOWLEDGE_AUDIT.md)
 
@@ -33,7 +33,7 @@ Komitmen berikut berasal dari Master Plan v1.0 dan arahan finalisasi Fase 03.
 
 ## 3. Kelayakan bersyarat
 
-Pilihan berikut menjadi jalur teknis untuk review baseline dan pengujian berikutnya.
+Pilihan berikut menjadi jalur teknis untuk pengujian lanjutan.
 
 ### Ekspor dan pembagian rute
 
@@ -70,11 +70,11 @@ Kandidat Fase 06 adalah satu environment privat Codex Cloud dengan checkout `doc
 
 ## 5. Blocker development, integrasi dan produksi
 
-P0 berlaku pada pekerjaan yang disebut di kolom dampak. Penutupan Fase 03 menunggu review akhir Project Owner. P0 yang tetap terbuka perlu keputusan eksplisit tentang lingkup yang ditahan dan bukti penutupan sebelum pekerjaan yang bergantung padanya dimulai. Pekerjaan penutupan blocker dapat dijalankan pada fase pemiliknya.
+Project Owner telah menyetujui penanganan dan lingkup blocker di bawah. P0 berlaku pada pekerjaan yang disebut di kolom dampak. Blocker teknis dan bisnis ditutup di fase pemilik setelah bukti atau persetujuan terkait tersedia.
 
 | ID | Kondisi | Yang tertahan | Syarat penutupan dan penanggung jawab |
 |---|---|---|---|
-| B1 · P0 | Review akhir baseline masih menunggu. Owner domain dan akses pin perlu dikonfirmasi. | **Fase 04** dimulai resmi setelah review akhir. Owner atau akses yang belum tersedia hanya menahan promosi/penerimaan materi yang bergantung padanya. | Project Owner menyetujui baseline dan penanganan P0. Maintainer `docs` mencatat pemilik aktual dan memverifikasi akses sumber sebelum menerima materi terkait. |
+| B1 · P0 | Persetujuan baseline dan pembukaan Fase 04 selesai. Konfirmasi pemilik domain dan akses pembaca yang akan menerima materi dilacak per sumber/domain. | Promosi atau penerimaan materi yang bergantung pada pemilik atau akses yang belum terkonfirmasi. | Maintainer `docs` mencatat pemilik aktual dan memverifikasi akses pembaca yang berwenang sebelum menerima materi terkait. [Knowledge Migration Plan](KNOWLEDGE_MIGRATION_PLAN.md#akses-dan-pemilik-yang-masih-perlu-dikonfirmasi) |
 | B2 · P0 | Checkout frontend aktif masih memakai fixture. Konfigurasi ekspor/gambar, rewrite dev dan client Portal hanya ada pada salinan eksperimen. | **Integrasi dev rutin** menunggu client Portal dan profil rewrite dev. **Paket rilis** menunggu varian ekspor/gambar dan UI pilot yang memakai API. Development UI prototipe dan baseline backend lokal dapat berjalan. | Frontend/backend membuktikan alur sintetis dari checkout aktif. Frontend membuktikan build ekspor dan pengeluaran fixture yang menyerupai data pengguna dari alur pilot. [Static Export](feasibility/FRONTEND_STATIC_EXPORT.md) · [PoC](feasibility/FRONTEND_BACKEND_INTEGRATION.md#bukti-poc-terisolasi) |
 | B3 · P0 | Portal memberi 404 dalam mode production. Kontrak Doran resmi, provisioning, matriks akses dan kontrak UI/API rilis belum diterima. | **Integrasi resmi dan rilis Portal**. Development yang mengunci URL, izin atau kebijakan akun menunggu keputusan terkait. | Pemilik Doran, produk, backend dan frontend menutup keputusan terkait di §6. Backend menyediakan entry point eksplisit. Buktikan alur login resmi, onboarding, Home, logout dan satu alur Design baca/tulis di staging dengan kontrol akses dan CSRF. [Integration](feasibility/FRONTEND_BACKEND_INTEGRATION.md#dependencies-blockers-dan-bukti-berikutnya) |
 | B4 · P0 | MySQL 8.4.3 berhenti pada migrasi ke-55 karena nama indeks melebihi batas. `optimize` gagal di cache view dan audit lockfile snapshot melaporkan tujuh advisory. | **Integrasi yang memakai MySQL target** tertahan oleh migrasi. **Rilis produksi** tertahan oleh skema, cache dan gerbang audit kandidat. | Backend memverifikasi migrasi dari kosong, upgrade, constraint, operasi domain dan restore pada engine/patch target. Gunakan langkah cache yang terbukti dan ulangi tes serta audit lockfile kandidat setelah advisory ditangani. [Backend Production Readiness](feasibility/BACKEND_PRODUCTION_READINESS.md#p0--gerbang-rilis) |
@@ -84,17 +84,7 @@ P0 berlaku pada pekerjaan yang disebut di kolom dampak. Penutupan Fase 03 menung
 
 ## 6. Keputusan terbuka
 
-| Pertanyaan | Pemilik persetujuan dan keluaran keputusan |
-|---|---|
-| Siapa pemilik review untuk tiap domain dalam cakupan Fase 04? | Project Owner dan pemilik repo mencatat orang/tim yang benar-benar memegang substansi, tanggung jawab maintainer `docs`, serta siapa yang dapat menyetujui hasil. B1. |
-| Alur mana yang masuk pilot dan UAT, termasuk playground, Form publik, dan data lama? | Pemilik produk, modul, data dan Release Owner menyetujui urutan rilis, kriteria UAT dan clean start/arsip/impor dengan kriteria rekonsiliasi. B7. |
-| Apa mekanisme resmi Doran, katalog divisi, provisioning reviewer/admin, pemulihan akun dan kebijakan sesi/perangkat? | Pemilik Doran, produk, IT Security dan backend menyetujui kontrak, sumber atribut, lifecycle, dan bukti staging. B3. |
-| Apa URL produk (`/` atau `/home` untuk Home, serta pola detail runtime), matriks akses dan kontrak UI/API pilot? | Produk bersama frontend/backend menyetujui pemetaan layar dan state, aktor × aksi × objek/status, serta path, schema dan error yang diterima klien. `/` adalah Home pada snapshot prototipe dan PoC. B3. |
-| Apa host, engine/patch aktual, lokasi pipeline eksternal dan mekanisme aktivasi/pemulihan? | Release Owner bersama pemilik host/backend menetapkan target, jalur transfer/aktivasi, pemilik pipeline, kebijakan retensi dan RPO/RTO. Mulai dengan eksekusi eksplisit melalui runner eksternal. Otomasi berikutnya memakai langkah yang sama. B4–B5. |
-| Apa parameter modul dan layanan operasi yang diperlukan? | Pemilik proses menetapkan SLA/kalender dan kuota, formula/sumber Assessment, pembanding Retail, retensi/aturan Form, serta persyaratan upload atau delivery sesuai pilot. B7. |
-| Apa profil Cloud dan workflow agent yang didukung? | Maintainer environment dan pemilik repo memilih akses/preview serta kemampuan skill/MCP berdasarkan uji task baru. B6. |
-
-Fase 04 menelusuri pertanyaan legacy per topik, mempertahankan ID historis sebagai rujukan dan menggunakan satu antrean aktif. Status historis `OPEN` diperiksa terhadap keputusan dan bukti yang lebih baru. [Knowledge Architecture](feasibility/KNOWLEDGE_ARCHITECTURE.md#keputusan-yang-masih-terbuka)
+Antrean aktif memuat pertanyaan yang masih relevan, approver yang perlu dikonfirmasi, lingkup pekerjaan yang tertahan, serta rujukan blocker dan ID legacy. Gunakan §5 untuk syarat penutupan blocker teknis. [Open Decisions](OPEN_DECISIONS.md)
 
 ## 7. Perbaikan ditunda
 
@@ -117,7 +107,7 @@ Fase 04 menelusuri pertanyaan legacy per topik, mempertahankan ID historis sebag
 
 ## Execution plan Fase 04 — Knowledge Consolidation
 
-Rencana ini berlaku setelah Project Owner menyelesaikan review Fase 03. Konsolidasi dapat mencatat **no-go** produksi sebagai hasil sah. Integrasi aktual, setup Cloud, perubahan konfigurasi dan perakitan rilis mengikuti fase pemiliknya.
+Project Owner mengaktifkan rencana ini pada 14 Desember 2026. Konsolidasi dapat mencatat **no-go** produksi sebagai hasil sah. Integrasi aktual, setup Cloud, perubahan konfigurasi dan perakitan rilis mengikuti fase pemiliknya.
 
 | Subtahap | Scope dan dependencies | Deliverables | Acceptance criteria |
 |---|---|---|---|

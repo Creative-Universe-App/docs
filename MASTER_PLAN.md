@@ -2,7 +2,7 @@
 
 **Status baseline** · Resmi
 
-**Fase aktif** · 03 — Architecture & Feasibility · Menunggu review akhir Project Owner
+**Fase aktif** · 04 — Knowledge Consolidation
 
 Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab empat repository permanen, dan bukti yang diperlukan untuk menutup setiap fase. Komitmen arsitektur di bawah sudah disepakati. Implementasi dan kesiapan operasionalnya dinilai melalui verifikasi pada fase terkait.
 
@@ -12,8 +12,8 @@ Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab e
 |---|---|---|
 | 01 — Workspace Initialization | Completed | Keempat repository organisasi dan sumber legacy tersedia di workspace. Struktur, remote, branch, dan status Git telah diperiksa. |
 | 02 — Knowledge Discovery & Audit | Completed | Inventaris, evolusi proyek, kondisi implementasi, konflik, knowledge gaps, dan keputusan terbuka tercatat dalam [Knowledge Discovery & Audit](KNOWLEDGE_AUDIT.md). |
-| 03 — Architecture & Feasibility | Awaiting Project Owner Review | [Architecture Baseline](ARCHITECTURE_BASELINE.md) mengonsolidasikan kelayakan lokal, gerbang integrasi dan rilis, serta keputusan terbuka. Rilis produksi masih no-go. |
-| 04 — Knowledge Consolidation | Planned | Mulai setelah review akhir Fase 03. Pengetahuan yang disetujui memiliki rujukan yang dapat ditelusuri dan konflik terbuka tetap terlihat bersama sumbernya. Ikuti [execution plan Fase 04](ARCHITECTURE_BASELINE.md#execution-plan-fase-04--knowledge-consolidation). |
+| 03 — Architecture & Feasibility | Completed | Pada 14 Desember 2026, Project Owner menyetujui [Architecture Baseline v1.0](ARCHITECTURE_BASELINE.md) serta penanganan dan pembagian lingkup seluruh blocker. Rilis produksi masih no-go. |
+| 04 — Knowledge Consolidation | In Progress | 04.1 telah memetakan cakupan, sumber, urutan dan hambatan penerimaan. Berikutnya 04.2 menguji Fondasi Portal dan ODCS Design sesuai [execution plan Fase 04](ARCHITECTURE_BASELINE.md#execution-plan-fase-04--knowledge-consolidation). [Knowledge Migration Plan](KNOWLEDGE_MIGRATION_PLAN.md) · [Open Decisions](OPEN_DECISIONS.md) |
 | 05 — Governance & Living Documentation | Planned | Kepemilikan, review, dan cara memperbarui dokumentasi diterapkan. Pemeriksaan dampak dokumentasi menjadi bagian dari Definition of Done. |
 | 06 — Environment & Agent Portability | Planned | Setup pengembangan, skills tingkat repository, dan konfigurasi MCP yang diperlukan dapat direproduksi pada lingkungan yang didukung. |
 | 07 — Quality & Release Engineering | Planned | Satu pipeline rilis terpadu memvalidasi input, merakit artefak production, dan membuktikan alur deployment serta pemulihan dengan otomasi deterministik. |
@@ -43,7 +43,7 @@ Audit merekam titik awal fase ini. Architecture Baseline mencatat hasil enam lap
 | Pipeline rilis terpadu | Tunjukkan cara memilih revisi sumber, merakit artefak production, memverifikasi isinya, dan memulihkan versi sebelumnya. Periksa batas deployment-only pada tree `production` dan artefak dengan mengecualikan dokumentasi proyek, konfigurasi AI agent, skills, MCP, serta GitHub Actions workflows. |
 | Portabilitas lingkungan dan agent | Tentukan lingkungan yang didukung. Buktikan bahwa skills ditemukan dari repository yang tepat dan konfigurasi MCP yang diperlukan dapat direproduksi tanpa menyalin kredensial atau bergantung pada path mesin tertentu. |
 
-Fase 03 selesai setelah Project Owner melakukan review akhir atas hasil kelayakan dan menyetujui penanganan P0. Selesaikan P0 yang memblokir pekerjaan berikutnya atau tetapkan keputusan eksplisit tentang pekerjaan yang ditahan dan syarat penutupannya sebelum pekerjaan yang bergantung padanya dimulai. Fase 04 dapat mengonsolidasikan pengetahuan dan mencatat gap setelah review akhir. Gerbang produksi berlaku pada integrasi atau rilis yang membutuhkannya. [Blocker dan dampaknya](ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi)
+Project Owner menutup review Fase 03 pada 14 Desember 2026. Konsolidasi pengetahuan dan pencatatan gap berjalan pada Fase 04. Setiap blocker teknis atau bisnis tetap mengikuti lingkup, penanggung jawab, dan syarat penutupannya sebelum pekerjaan yang bergantung padanya dimulai. [Blocker dan dampaknya](ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi)
 
 ## Prioritas
 
