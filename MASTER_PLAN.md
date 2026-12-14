@@ -2,7 +2,7 @@
 
 **Status baseline** · Resmi
 
-**Fase aktif** · 06 — Environment & Agent Portability · In Progress
+**Fase aktif** · 06 — Environment & Agent Portability · Menunggu validasi Linux dan Codex Cloud
 
 Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab empat repository permanen, dan bukti yang diperlukan untuk menutup setiap fase. Komitmen arsitektur di bawah sudah disepakati. Implementasi dan kesiapan operasionalnya dinilai melalui verifikasi pada fase terkait.
 
@@ -15,7 +15,7 @@ Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab e
 | 03 — Architecture & Feasibility | Completed | Pada 14 Desember 2026, Project Owner menyetujui [Architecture Baseline v1.0](ARCHITECTURE_BASELINE.md) serta penanganan dan pembagian lingkup seluruh blocker. Rilis produksi masih no-go. |
 | 04 — Knowledge Consolidation | Completed | Pada 14 Desember 2026 Project Owner menerima cakupan 04.1–04.5 yang telah divalidasi. Seluruh keputusan terbuka dan batas akses tetap mengikuti syaratnya. [Penerimaan Fase 04](knowledge/penerimaan-fase-04.md) · [Open Decisions](OPEN_DECISIONS.md) |
 | 05 — Governance & Living Documentation | Completed | Project Owner menerima hasil Fase 05 pada 14 Desember 2026. Instruksi pada tiga repo, Definition of Done, workflow lintas repo, lima skenario dan cross-validation telah divalidasi. [Penerimaan Fase 05](knowledge/penerimaan-fase-05.md) |
-| 06 — Environment & Agent Portability | In Progress | Setup pengembangan, skills tingkat repository, dan konfigurasi MCP yang diperlukan dapat direproduksi pada lingkungan yang didukung. |
+| 06 — Environment & Agent Portability | In Progress | Setup, recovery dan discovery diuji dari checkout bersih di Windows. Profil Linux dan pilot Codex Cloud tiga repo menunggu penerimaan pada target. [Bukti dan checklist Fase 06](feasibility/CLOUD_ENVIRONMENT.md#hasil-validasi-fase-06) |
 | 07 — Quality & Release Engineering | Planned | Satu pipeline rilis terpadu memvalidasi input, merakit artefak production, dan membuktikan alur deployment serta pemulihan dengan otomasi deterministik. |
 | 08 — Validation & Legacy Decommissioning | Planned | Hasil migrasi dan keterlacakan sumber divalidasi. Repository legacy diarsipkan setelah validasi selesai dan pengarsipan disetujui. |
 
@@ -53,6 +53,12 @@ Project Owner menutup review Fase 03 pada 14 Desember 2026. Konsolidasi pengetah
 - Simulasi mencakup perubahan komponen, fitur baru, perubahan API, perubahan keputusan bisnis, dan onboarding agent baru. Cross-validation akhir memeriksa konsistensi, efisiensi konteks, portabilitas discovery, dan beban pemeliharaan.
 
 Hasil eksekusi, bukti setiap skenario serta pekerjaan yang mengikuti fase pemilik dicatat dalam [Penerimaan Fase 05](knowledge/penerimaan-fase-05.md). Panduan yang dipakai untuk perubahan berikutnya tersedia di [Governance & Living Documentation](GOVERNANCE.md).
+
+## Fase 06 — Environment & Agent Portability
+
+- Frontend memiliki baseline Node/npm, instalasi dari lockfile dan panduan preview. Backend memiliki baseline PHP/Composer, profil SQLite per checkout dan langkah recovery yang mempertahankan state lokal.
+- Codex memakai discovery native dari tiap root. Frontend menyediakan skill audit resmi Adobe dan MCP React Spectrum S2 untuk lookup baca. Pengetahuan lintas repo tetap ditelusuri dari indeks dan instruksi repo pemilik.
+- Project Owner menutup fase setelah bukti Linux dan penerimaan task Cloud privat tersedia. Cakupan, SHA teruji, hasil audit dan batas integrasi dicatat dalam [Cloud Environment](feasibility/CLOUD_ENVIRONMENT.md#hasil-validasi-fase-06). Jalankan penerimaan melalui [checklist pilot](feasibility/CLOUD_ENVIRONMENT.md#checklist-pilot-codex-cloud).
 
 ## Prioritas
 
