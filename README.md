@@ -2,6 +2,8 @@
 
 Mulai dari catatan alur untuk kebutuhan, izin, state, edge case, dan acceptance criteria. Lanjutkan ke source dan tes di repo aktif untuk perilaku pada revisi tertentu. Rujukan legacy dipakai untuk provenance, verifikasi historis, atau materi yang aksesnya terbatas. Status produksi mengikuti [gerbang Architecture Baseline](ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi).
 
+Untuk mengerjakan perubahan, mulai dari instruksi agent pada root repo pemilik. Gunakan workflow bersama untuk Definition of Done, dokumentasi, keputusan dan koordinasi. [Instruksi repo docs](AGENTS.md) · [Governance & Living Documentation](GOVERNANCE.md)
+
 ## Alur produk
 
 | Pertanyaan | Catatan |
@@ -20,13 +22,13 @@ Mulai dari catatan alur untuk kebutuhan, izin, state, edge case, dan acceptance 
 
 | Pekerjaan | Pintu masuk dan pemilik |
 |---|---|
-| UI, sistem desain, komponen, tipe konsumen, dan preview | Maintainer frontend. Mulai dari indeks lokal dan ikuti hanya konteks fitur atau komponen yang diperlukan. [README frontend](https://github.com/Creative-Universe-App/frontend/blob/main/README.md#documentation) |
-| API, sesi, otorisasi, skema, dan feature tests | Maintainer backend. Mulai dari route yang terdaftar dan profil yang sesuai. [README backend](https://github.com/Creative-Universe-App/backend/blob/main/README.md#pintu-masuk-api-dan-tes) |
-| Development lintas repo atau onboarding agent | Mulai di root Git repo yang mengerjakan tugas. Untuk pekerjaan integrasi, ikuti pemetaan UI/API dan profil environment yang relevan. [Pemetaan integrasi](feasibility/FRONTEND_BACKEND_INTEGRATION.md#pemetaan-login--onboarding--home) · [Cloud Environment](feasibility/CLOUD_ENVIRONMENT.md#setup-minimum-dan-penerimaan-pilot) |
+| UI, sistem desain, komponen, tipe konsumen, dan preview | Maintainer frontend. Mulai dari indeks lokal dan ikuti hanya konteks fitur atau komponen yang diperlukan. [Instruksi frontend](https://github.com/Creative-Universe-App/frontend/blob/main/AGENTS.md) · [README frontend](https://github.com/Creative-Universe-App/frontend/blob/main/README.md#documentation) |
+| API, sesi, otorisasi, skema, dan feature tests | Maintainer backend. Mulai dari route yang terdaftar dan profil yang sesuai. [Instruksi backend](https://github.com/Creative-Universe-App/backend/blob/main/AGENTS.md) · [README backend](https://github.com/Creative-Universe-App/backend/blob/main/README.md#pintu-masuk-api-dan-tes) |
+| Development lintas repo atau onboarding agent | Mulai di root Git repo yang mengerjakan tugas. Untuk pekerjaan integrasi, ikuti pemetaan UI/API dan profil environment yang relevan. [Discovery sesuai tugas](GOVERNANCE.md#discovery-sesuai-tugas) · [Pemetaan integrasi](feasibility/FRONTEND_BACKEND_INTEGRATION.md#pemetaan-login--onboarding--home) · [Cloud Environment](feasibility/CLOUD_ENVIRONMENT.md#setup-minimum-dan-penerimaan-pilot) |
 | Go/no-go dan penerimaan rilis | Release Owner/Operations merawat input, skrip dan manifest deployment. `docs` merawat runbook dan bukti penerimaan rilis pada Fase 07. [Blocker rilis](ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi) · [Target cPanel](feasibility/CPANEL_COMPATIBILITY.md) · [Repo production](https://github.com/Creative-Universe-App/production) |
 
 ## Keputusan, bukti, dan histori
 
 - **Disetujui** mengikuti lingkup persetujuan pada Master Plan, Architecture Baseline, atau decision record repo pemilik. **Usulan** mengikuti PRD, blueprint, dan wireframe. **Terbuka** mengikuti ID KD dan syarat penutupan. [Master Plan](MASTER_PLAN.md) · [Architecture Baseline](ARCHITECTURE_BASELINE.md) · [Open Decisions](OPEN_DECISIONS.md)
 - **Implementasi** mengikuti kode dan tes pada pin. **Bukti historis** seperti receipt atau PoC berlaku pada revisi serta lingkungan yang disebut. Peta migrasi memuat cakupan per sumber, disposition, dan daftar materi yang ditahan dari repo public. [Knowledge Migration Plan](KNOWLEDGE_MIGRATION_PLAN.md) · [Knowledge Audit](KNOWLEDGE_AUDIT.md) · [Laporan feasibility](feasibility/)
-- Untuk review Fase 04, buka hasil penelusuran, acceptance criteria dan tindak lanjut. [Penerimaan Fase 04](knowledge/penerimaan-fase-04.md)
+- Untuk bukti per fase, ikuti status dan catatan penerimaan dari [Master Plan](MASTER_PLAN.md#fase-pengembangan).
