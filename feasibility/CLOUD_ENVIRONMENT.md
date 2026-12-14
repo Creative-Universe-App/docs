@@ -6,7 +6,7 @@
 
 ## Keputusan Fase 03
 
-**Pilot development berjalan pada satu task Codex Cloud Linux. Penerimaan Fase 06 masih terbuka.** Next.js/Webpack dan Laravel/SQLite berhasil dijalankan dari tiga checkout proyek. Reuse di task Cloud kedua, resume task pertama dan akses preview privat dari perangkat target masih perlu diperiksa. [Hasil validasi Fase 06](#hasil-validasi-fase-06)
+**Pilot development terbukti pada task Codex Cloud Linux dari environment published. Penerimaan Fase 06 masih terbuka.** Bukti mencakup tiga checkout, reuse dependensi, frontend Next.js dan backend Laravel/SQLite. Pemeriksaan terakhir mengonfirmasi aktivasi runtime, proxy Node dan lookup Spectrum. Preview dari perangkat pemilik dan resume task pertama masih terbuka. [Pemeriksaan akhir Fase 06](#pemeriksaan-akhir-fase-06)
 
 **Dasar penilaian.** *Terdokumentasi* berarti kemampuan dinyatakan OpenAI pada surface yang disebut. *Terbukti lokal* berarti source, konfigurasi aktual, atau hasil uji pada workstation ini mendukung batas klaim yang dicatat. *Bukti terdahulu* berarti hasil dari laporan feasibility pada snapshot tersebut. *Belum terverifikasi* berarti pemeriksaan pada target yang disebut masih terbuka. *Gagal* berarti prasyarat atau percobaan konkret gagal pada lingkungan yang dicatat. Assessment menggunakan Codex Cloud saat ini. Alur Code Review serta integrasi Linear/GitHub yang memakai Cloud (Legacy) memiliki panduan tersendiri, termasuk setup dan maintenance container. [Panduan Cloud saat ini](https://learn.chatgpt.com/docs/environments/cloud-environments) · [Cloud (Legacy)](https://learn.chatgpt.com/docs/environments/cloud-environment)
 
@@ -99,8 +99,9 @@ Gunakan satu environment Codex Cloud **Only me** dengan tiga checkout GitHub.com
 - [x] **Task pertama.** Instalasi dari lockfile, lint/build/TypeScript, migrasi dan tes Laravel, health check, recovery SQLite, serta discovery lintas repo tervalidasi pada Linux. [Bukti task pertama](#codex-cloud-linux)
 - [x] **Task baru dari versi published.** Ketiga checkout, dependensi yang disiapkan, startup Next, bootstrap SQLite dengan key baru, health check, dan restart lokal terbukti pada konfigurasi published saat ini. [Bukti task baru](#task-baru-codex-cloud-linux)
 - [x] **Discovery dan lookup dari root frontend.** Codex CLI menemukan skill `spectrum-audit` di scope repo dan membaca registrasi MCP pada checkout tepercaya. Uji stdio langsung pada server resmi mengembalikan halaman `Button` dengan proxy bawaan Node aktif. [Bukti tooling Adobe](#task-baru-codex-cloud-linux)
-- [ ] **Discovery native Cloud dari root frontend.** Katalog task ini diinisialisasi dari `/workspace`. Saat platform menyediakan pemilihan root frontend pada task baru, verifikasi pemuatan skill dan MCP di katalog task itu. Jalur baca langsung dan referensi resmi Adobe tersedia sekarang.
-- [ ] **Project Owner dan agent.** Buka portal privat frontend dari perangkat pemilik. Cek role → Continue → Home, aset JavaScript dan HMR melalui hostname aktual. Probe dari VM tertahan di proxy. [Bukti preview](#task-baru-codex-cloud-linux)
+- [x] **Aktivasi runtime dan proxy Node.** Aktivasi eksplisit memuat Node/npm dan PHP/Composer baseline. Binding Cloud `NODE_USE_ENV_PROXY=1` diwariskan dari shell awal ke Node dan MCP stdio sesudah aktivasi. [Pemeriksaan akhir](#pemeriksaan-akhir-fase-06)
+- [ ] **Discovery native Cloud dari root frontend.** Katalog task yang dimulai dari `/workspace` belum menampilkan skill dan MCP repo. Uji peluncuran dari root frontend saat platform menyediakan pilihan root, atau catat keputusan Project Owner atas penerimaan fallback. [Batas dan fallback](#pemeriksaan-akhir-fase-06)
+- [ ] **Project Owner dan agent.** Buka portal privat frontend dari perangkat pemilik. Cek role → Continue → Home, aset JavaScript dan HMR melalui hostname aktual. Listener, aset dan upgrade HMR lulus di loopback. Probe dari VM tertahan di proxy. [Pemeriksaan akhir](#pemeriksaan-akhir-fase-06)
 - [ ] **Project Owner/admin.** Konfirmasi **Privacy → Who can use → Only me**, isi snapshot, serta perilaku Install script dan Start skill di pengaturan environment. Lanjutkan task Cloud pertama melalui **Resume** dan periksa workspace serta health check yang relevan. Restart proses di VM task baru telah diuji.
 
 ## Hasil validasi Fase 06
@@ -162,10 +163,28 @@ tercatat pada validasi awal.
 | Lookup Spectrum dengan jaringan aktual | URL indeks dan `Button.md` Adobe merespons HTTPS 200 melalui proxy Cloud. Dengan konfigurasi proses default, `get_s2_page` masih memberi `fetch failed` dan probe `fetch` Node mencatat `EAI_AGAIN`. Pada Node baseline, `NODE_USE_ENV_PROXY=1` mengaktifkan dukungan proxy bawaan untuk proses uji stdio yang dipin di `.codex/config.toml`. Server Adobe 1.2.1 mengiklankan sembilan tool. `get_s2_page` dengan `{"page_name":"Button"}` mengembalikan Markdown `# Button` dan `search_s2_icons` dengan `{"terms":"Edit"}` memberi lima nama termasuk `Edit`. Jika katalog native tidak memuat MCP, buka dokumentasi Adobe dan cocokkan dengan `ButtonProps` pada dependency dari lockfile. [Dokumentasi Button Adobe](https://react-spectrum.adobe.com/Button.md) · [Node `NODE_USE_ENV_PROXY`](https://nodejs.org/docs/latest-v24.x/api/cli.html#node_use_env_proxy1) |
 | Preview privat dan HMR | Hostname aktual diambil dari portal HTTP `3000`. Probe WebSocket langsung ke Next pada loopback dengan header `Origin` dari URL portal aktual menerima HTTP 101 dan frame `sync`. Saat server bind ke `0.0.0.0`, WebSocket browser dengan origin `127.0.0.1` gagal. Chromium di `http://localhost:3000` berhasil membuka UI dan melewati User → Continue → Home. Proxy dalam VM menolak CONNECT ke hostname portal dengan 403. Chromium headless dengan proxy yang sama memberi `ERR_TUNNEL_CONNECTION_FAILED`, dan browser Cloud melaporkan runtime tidak tersedia. TLS gateway, alur UI, aset dan WebSocket HMR dari perangkat pemilik masih perlu diuji. Gunakan HTTP Previews pada perangkat pemilik, atau SSH forwarding Codex Desktop jika tersedia untuk akses privat. [HTTP Previews dan SSH](https://learn.chatgpt.com/docs/environments/cloud-environments#preview-an-app-or-connect-over-ssh) |
 
-**Status.** Fase 06 tetap `In Progress`. Review Project Owner masih memerlukan
-konfirmasi pengaturan privasi dan startup, preview dari perangkat pemilik,
-resume task pertama, serta bukti atau keputusan penerimaan atas batas discovery
-native dari root frontend. [Checklist pilot Codex Cloud](#checklist-pilot-codex-cloud)
+### Pemeriksaan akhir Fase 06
+
+**14 Desember 2026 (UTC).** Task ini memakai versi published
+`cecfgver_4688a4f19fc081a38e6d673f4a933615`. Status Cloud melaporkan observasi
+terkini, `running`, `connected`, dan kebijakan egress `enforced`. Checkout
+frontend `474308d` dan backend `da8d864` cocok dengan `origin/main` dan revisi
+uji sebelumnya. Checkout `docs` maju fast-forward ke `3faf68c` untuk mengambil
+bukti terbaru. Instalasi dingin, lint, build, TypeScript, migrasi, suite
+Laravel, restore SQLite, dan reuse task published mengacu pada hasil di atas.
+
+| Pemeriksaan | Hasil dan batas bukti |
+|---|---|
+| `NODE_USE_ENV_PROXY` | **Lulus.** Binding dilaporkan `ready` dan proses Node menerima nilai `1` pada shell awal serta sesudah `. /workspace/.cu/activate`, tanpa override untuk uji. `fetch` Node ke `Button.md` menghasilkan HTTPS 200 dan judul `# Button`. |
+| Aktivasi runtime | **Lulus dengan aktivasi eksplisit.** Pada Debian 13 x86_64, shell awal menyediakan Node.js 24.22.3/npm 11.19.1 tanpa PHP atau Composer di `PATH`. `. /workspace/.cu/activate` memuat Node.js 24.16.0/npm 12.2.3, PHP 8.5.13 dengan `pdo_sqlite`, dan Composer 2.10.1. Start skill otomatis dan resume task pertama masih terbuka. |
+| Spectrum MCP | **Lulus melalui stdio.** Dari root frontend, perintah yang dipin di `.codex/config.toml` memulai server Adobe 1.2.1 dengan sembilan tool. `get_s2_page` untuk `Button` mengembalikan Markdown `# Button`. Server memperingatkan bahwa indeks React Aria gagal dimuat. Katalog native chat dari `/workspace` belum memuat `react-spectrum-s2` atau `spectrum-audit`. Jalur yang tersedia mencakup discovery skill lewat Codex CLI dari root frontend, membaca `SKILL.md` dari checkout, menjalankan MCP stdio eksplisit, serta memakai dokumentasi Adobe dan tipe paket terkunci. [Dokumentasi Button Adobe](https://react-spectrum.adobe.com/Button.md) · [Panduan tooling frontend](https://github.com/Creative-Universe-App/frontend/blob/474308d155ad1b0df1a9d65f5b82b02ef57d2340/docs/system/DESIGN_SYSTEM.md#9-adobe-ai-tooling) |
+| Private HTTP Preview | **Endpoint lokal lulus. Akses privat dari perangkat pemilik belum terverifikasi.** Status Cloud menyediakan URL HTTPS untuk portal `3000`. Next mendengarkan pada `0.0.0.0:3000` dengan `CLOUD_PREVIEW_HOSTNAME` dari portal. `/` dan tujuh aset JavaScript memberi 200 di loopback. WebSocket `/_next/hmr` dengan `Origin` portal memberi 101 langsung ke Next. Probe URL HTTPS dari VM mendapat `403` saat CONNECT sebelum mencapai gateway. Bukti role → Continue → Home dan hot update dari uji loopback sebelumnya tetap berlaku untuk loopback. Fallback untuk pengujian UI adalah loopback di VM, atau SSH forwarding privat dari Codex Desktop jika fitur tersedia. Portal SSH `22` terkonfigurasi. Forwarding belum diuji pada task ini. [HTTP Previews dan SSH](https://learn.chatgpt.com/docs/environments/cloud-environments#preview-an-app-or-connect-over-ssh) |
+
+**Status penerimaan.** Fase 06 tetap `In Progress`. Project Owner masih perlu
+menguji portal privat dari perangkat pemilik, mengonfirmasi pengaturan **Only
+me**, isi snapshot dan startup, serta menjalankan **Resume** pada task pertama.
+Discovery native dari root frontend menunggu dukungan platform atau keputusan
+Project Owner atas fallback yang sudah dibuktikan. [Checklist pilot Codex Cloud](#checklist-pilot-codex-cloud)
 
 ### Windows
 
