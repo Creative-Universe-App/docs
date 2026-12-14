@@ -4,7 +4,7 @@ Gunakan panduan ini untuk menilai perubahan dari Git, menemukan pemilik substans
 
 ## Discovery sesuai tugas
 
-1. Temukan root dengan `git rev-parse --show-toplevel`. Periksa `git status --short --branch`, identitas repo melalui `git remote -v` dan revisi melalui `git rev-parse HEAD`. Baca `AGENTS.md` di root jika klien belum memuatnya dan periksa instruksi yang lebih spesifik pada direktori yang disentuh. Ulangi hanya untuk repo yang masuk lingkup kerja.
+1. Temukan root dengan `git rev-parse --show-toplevel` dan pastikan identitas repo melalui `git remote -v`. Baca `AGENTS.md` di root jika klien belum memuatnya dan periksa instruksi yang lebih spesifik pada direktori yang disentuh. Ikuti [Git Synchronization](#git-synchronization) untuk setiap repo yang masuk lingkup kerja.
 2. Mulai dari peta di `AGENTS.md`. Buka bagian indeks yang menjawab tugas, lalu ikuti ke aturan, source dan tes yang relevan. Gunakan `git ls-files` atau `git grep -n` dengan path terbatas jika target instruksi atau rujukan perlu ditemukan. Discovery cukup ketika perilaku yang berlaku, pemilik review, target perubahan dan bukti penerimaan dapat disebutkan.
 3. Buka [Knowledge Base](README.md) untuk satu alur bisnis yang terdampak, [Open Decisions](OPEN_DECISIONS.md) untuk klaim yang belum disahkan atau bertentangan, dan [Architecture Baseline](ARCHITECTURE_BASELINE.md) untuk batas integrasi, lingkungan atau rilis yang relevan. Buka audit, feasibility, dan legacy hanya ketika bukti atau provenance diperlukan dan akses tersedia.
 4. Pakai checkout yang tersedia meski nama dan lokasinya berbeda. Jika repo lain belum tersedia, ikuti URL kanonis dan gunakan mekanisme akses Git yang sudah diizinkan bila checkout diperlukan. Jika sumber tetap tak dapat dibuka, catat repo/path atau pin, klaim yang belum dapat dibuktikan, dan pekerjaan yang tertahan. Lanjutkan bagian yang independen.
@@ -46,9 +46,18 @@ Perbarui bagian yang berubah bersama kode atau keputusan. Buat halaman hanya bil
 
 ## Koordinasi dan Git
 
-1. Mulai dari revisi yang diketahui dan periksa perubahan lokal. Pertahankan pekerjaan yang sudah ada. Buat commit satu tujuan di repo pemilik, gunakan subjek tindakan yang jelas, dan sertakan perubahan dokumentasi teknis bersama perubahan kode terkait. Gunakan diff dan Git sebagai checkpoint. Simpan konteks tambahan di PR atau dokumen pemilik bila diperlukan agar sesi lain dapat melanjutkan.
+1. Buat commit satu tujuan di repo pemilik, gunakan subjek tindakan yang jelas, dan sertakan perubahan dokumentasi teknis bersama perubahan kode terkait. Gunakan diff dan Git sebagai checkpoint. Simpan konteks tambahan di PR atau dokumen pemilik bila diperlukan agar sesi lain dapat melanjutkan.
 2. Untuk pekerjaan lintas repo, sebutkan satu perubahan bersama dan tautkan PR atau commit pasangan dari setiap repo terdampak. Catat revisi yang diuji bersama, perubahan konsumen, urutan integrasi/aktivasi dan pemulihan yang relevan. Untuk perubahan yang memutus kompatibilitas, pertahankan perilaku kompatibel atau tahan aktivasi sampai pasangan, rollout, dan pemulihan siap. Pekerjaan yang bisa berdiri sendiri dapat selesai lebih dulu.
 3. Gunakan branch dan PR untuk review sesuai alur yang berlaku. Review dapat meminta tanggapan maintainer repo lain atau pemilik proses pada bagian yang menyentuh tanggung jawabnya. Push langsung ke `main` hanya jika diotorisasi, pemeriksaan dan review yang diperlukan selesai, serta remote mengizinkannya. Periksa status remote sebelum push, gunakan fast-forward biasa, lalu verifikasi ref remote. Pertahankan kebijakan branch yang berlaku.
 4. Handoff di PR atau catatan kerja menyebut repositori/revisi atau PR pasangan, ringkasan perubahan, bukti validasi, dampak dokumentasi, keputusan atau batas akses yang masih berlaku, serta tindakan lanjutan dan pemiliknya jika ada. Satu catatan cukup untuk tugas satu repo.
 
 Pakai Git, Markdown, dan pemeriksaan repo yang tersedia. Tambahkan pemeriksaan otomatis hanya jika ada kesalahan berulang yang memiliki aturan deterministik dan biaya pemeliharaan yang sepadan. Routing review tetap berdasarkan perubahan dan tanggung jawab aktual sampai kepemilikan path cukup stabil untuk `CODEOWNERS`.
+
+### Git Synchronization
+
+Aturan ini berlaku di Desktop dan Cloud. Jalankan pemeriksaan dan sinkronisasi sebagai bagian dari task dengan perintah Git standar, tanpa automasi latar belakang atau skrip khusus.
+
+1. Sebelum mulai bekerja, periksa branch aktif dan working tree dengan `git status --short --branch`, lalu catat revisi `HEAD`. Jalankan `git fetch` pada remote yang relevan dan bandingkan `HEAD` dengan ref remote terbaru yang menjadi acuan task. Jika fetch gagal atau ref acuan belum jelas, laporkan kendalanya sebelum mencoba sinkronisasi.
+2. Sinkronkan repo yang relevan hanya jika branch aktif dapat maju langsung ke ref acuan dan perubahan lokal tetap utuh. Gunakan `git merge --ff-only --no-autostash --no-overwrite-ignore <ref-remote>`. Jangan otomatis berpindah branch, menjalankan stash, reset, atau rebase, maupun menimpa perubahan lokal. Jika fast-forward terhalang perubahan lokal, pertahankan working tree dan laporkan penghalangnya.
+3. Jika ada konflik atau riwayat lokal dan remote telah divergen, hentikan pekerjaan di repo terdampak dan laporkan kepada Project Owner. Sertakan repo, branch, revisi lokal dan remote, serta konflik atau divergensi yang ditemukan. Pekerjaan yang independen di repo lain dapat dilanjutkan.
+4. Setelah pekerjaan selesai, lakukan validasi dan pembaruan dokumentasi sesuai [Definition of Done](#definition-of-done), lalu commit dan push sesuai [Koordinasi dan Git](#koordinasi-dan-git), otorisasi yang berlaku, dan kebijakan branch.

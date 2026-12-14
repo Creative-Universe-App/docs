@@ -4,7 +4,7 @@ Repo ini merawat pengetahuan lintas sistem, kebutuhan produk, keputusan, rujukan
 
 ## Mulai dari lingkup tugas
 
-Temukan root dengan `git rev-parse --show-toplevel` dan periksa revisi serta perubahan lokal. Periksa `AGENTS.md` yang berlaku pada path yang disentuh. Buka hanya pintu masuk yang dibutuhkan.
+Temukan root dengan `git rev-parse --show-toplevel` dan ikuti [Git Synchronization](GOVERNANCE.md#git-synchronization). Periksa `AGENTS.md` yang berlaku pada path yang disentuh. Buka hanya pintu masuk yang dibutuhkan.
 
 | Tugas | Pintu masuk |
 |---|---|
