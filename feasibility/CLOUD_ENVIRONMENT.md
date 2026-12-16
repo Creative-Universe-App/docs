@@ -79,13 +79,13 @@ Source terlacak diekstrak dengan `git archive` pada dua direktori sementara deng
 
 ## Setup minimum dan penerimaan pilot
 
-Gunakan satu environment Codex Cloud **Only me** dengan tiga checkout GitHub.com berikut. Gunakan picker Cloud untuk memilih repo. Di setup dan task, temukan root aktual dari Git. Nama folder, lokasi checkout, branch dan SHA mengikuti sesi.
+Gunakan satu environment Codex Cloud **Only me**. Di picker Cloud, pilih `docs`, `frontend`, dan `backend` dari organisasi `Creative-Universe-App`. Setelah checkout, temukan root Git aktual untuk mengikuti panduan di bawah. Nama folder, lokasi checkout, branch dan SHA mengikuti sesi.
 
 | Repo | Sumber dan tugas dari root Git |
 |---|---|
-| [docs](https://github.com/Creative-Universe-App/docs) | Mulai dari `AGENTS.md`. Gunakan indeks, Master Plan dan satu sumber relevan untuk pekerjaan lintas sistem. Markdown dan Git cukup untuk setup. |
-| [frontend](https://github.com/Creative-Universe-App/frontend) | Pakai Node.js 24.16.0/npm 12.2.3 dan setup lockfile, build, serta pemulihan di [README](https://github.com/Creative-Universe-App/frontend/blob/main/README.md#development). Gunakan [Cloud Preview](https://github.com/Creative-Universe-App/frontend/blob/main/CLOUD_PREVIEW.md) untuk preview privat dan [Adobe AI Tooling](https://github.com/Creative-Universe-App/frontend/blob/main/docs/system/DESIGN_SYSTEM.md#9-adobe-ai-tooling) untuk audit dan lookup. |
-| [backend](https://github.com/Creative-Universe-App/backend) | Pakai PHP 8.5.7/Composer 2.10.1, SQLite, dan langkah per task di [README](https://github.com/Creative-Universe-App/backend/blob/main/README.md#development-lokal). Jalankan Laravel di loopback. |
+| [docs](../) | Mulai dari `AGENTS.md`. Gunakan indeks, Master Plan dan satu sumber relevan untuk pekerjaan lintas sistem. Markdown dan Git cukup untuk setup. |
+| [frontend](../../frontend/) | Pakai Node.js 24.16.0/npm 12.2.3 dan setup lockfile, build, serta pemulihan di [README](../../frontend/README.md#development). Gunakan [Cloud Preview](../../frontend/CLOUD_PREVIEW.md) untuk preview privat dan [Adobe AI Tooling](../../frontend/docs/system/DESIGN_SYSTEM.md#9-adobe-ai-tooling) untuk audit dan lookup. |
+| [backend](../../backend/) | Pakai PHP 8.5.7/Composer 2.10.1, SQLite, dan langkah per task di [README](../../backend/README.md#development-lokal). Jalankan Laravel di loopback. |
 
 **Install script bawaan.** Minta Cloud menemukan checkout dan mencatat root Git, remote, SHA, OS serta arsitektur. Sediakan toolchain dan ekstensi sesuai README pemilik. Dari root frontend jalankan `npm ci --no-audit --no-fund`. Dari root backend jalankan `composer validate --strict`, `composer check-platform-reqs --lock`, lalu `composer install --prefer-dist --no-interaction`. Verifikasi build, tes dan preview pada task uji dengan state sintetis. Simpan filesystem yang disiapkan dengan dependensi terpasang dan profil reusable tanpa `.env`, `APP_KEY`, SQLite berisi state, sesi, atau kredensial. [Install script, Start skill, dan publish](https://learn.chatgpt.com/docs/environments/cloud-environments#customize-installation-and-startup)
 
