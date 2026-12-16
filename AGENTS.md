@@ -6,6 +6,8 @@ Repo ini merawat pengetahuan lintas sistem, kebutuhan produk, keputusan, rujukan
 
 Ikuti [tata kelola bersama](GOVERNANCE.md) untuk discovery, sinkronisasi Git, Definition of Done, dan koordinasi lintas repo.
 
+Untuk tugas lintas repo, baca instruksi repo lokal yang terkait. [Instruksi frontend](../frontend/AGENTS.md) · [Instruksi backend](../backend/AGENTS.md)
+
 | Tugas | Pintu masuk |
 |---|---|
 | Kebutuhan, aktor, state atau acceptance criteria | [Peta alur produk](README.md#alur-produk), lalu satu note domain dan keputusan yang berlaku. |
