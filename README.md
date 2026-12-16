@@ -22,10 +22,10 @@ Untuk mengerjakan perubahan, mulai dari instruksi agent pada root repo pemilik. 
 
 | Pekerjaan | Pintu masuk dan pemilik |
 |---|---|
-| UI, sistem desain, komponen, tipe konsumen, dan preview | Maintainer frontend. Mulai dari indeks lokal dan ikuti hanya konteks fitur atau komponen yang diperlukan. [Instruksi frontend](https://github.com/Creative-Universe-App/frontend/blob/main/AGENTS.md) · [README frontend](https://github.com/Creative-Universe-App/frontend/blob/main/README.md#documentation) |
-| API, sesi, otorisasi, skema, dan feature tests | Maintainer backend. Mulai dari route yang terdaftar dan profil yang sesuai. [Instruksi backend](https://github.com/Creative-Universe-App/backend/blob/main/AGENTS.md) · [README backend](https://github.com/Creative-Universe-App/backend/blob/main/README.md#pintu-masuk-api-dan-tes) |
+| UI, sistem desain, komponen, tipe konsumen, dan preview | Maintainer frontend. Mulai dari indeks lokal dan ikuti hanya konteks fitur atau komponen yang diperlukan. [Instruksi frontend](../frontend/AGENTS.md) · [README frontend](../frontend/README.md#documentation) |
+| API, sesi, otorisasi, skema, dan feature tests | Maintainer backend. Mulai dari route yang terdaftar dan profil yang sesuai. [Instruksi backend](../backend/AGENTS.md) · [README backend](../backend/README.md#pintu-masuk-api-dan-tes) |
 | Development lintas repo atau onboarding agent | Mulai di root Git repo yang mengerjakan tugas. Untuk pekerjaan integrasi, ikuti pemetaan UI/API dan profil environment yang relevan. [Discovery sesuai tugas](GOVERNANCE.md#discovery-sesuai-tugas) · [Pemetaan integrasi](feasibility/FRONTEND_BACKEND_INTEGRATION.md#pemetaan-login--onboarding--home) · [Cloud Environment](feasibility/CLOUD_ENVIRONMENT.md#setup-minimum-dan-penerimaan-pilot) |
-| Go/no-go dan penerimaan rilis | Release Owner/Operations merawat input, skrip dan manifest deployment. `docs` merawat runbook dan bukti penerimaan rilis pada Fase 07. [Blocker rilis](ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi) · [Target cPanel](feasibility/CPANEL_COMPATIBILITY.md) · [Repo production](https://github.com/Creative-Universe-App/production) |
+| Go/no-go dan penerimaan rilis | Release Owner/Operations merawat input, skrip dan manifest deployment. `docs` merawat runbook dan bukti penerimaan rilis pada Fase 07. [Blocker rilis](ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi) · [Target cPanel](feasibility/CPANEL_COMPATIBILITY.md) · [Repo production](../production/) |
 
 ## Keputusan, bukti, dan histori
 

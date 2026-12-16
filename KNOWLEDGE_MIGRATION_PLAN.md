@@ -36,7 +36,7 @@ Artefak dalam cakupan berupa dokumen, referensi source dan test, serta bukti ter
 
 ## Provenance dan akses sumber
 
-Pada 14 Desember 2026, pemeriksaan Git mencocokkan `origin` lokal dengan GitHub dan membandingkan HEAD dengan `refs/heads/main` yang diiklankan remote. Pengambilan Git dari repositori sementara berhasil untuk 12 commit terpin. Tree remote cocok dengan tree lokal, path permalink ditemukan pada commit yang dituju, dan sampel file pada pin yang memiliki tautan file dapat dibaca dari remote. Pembuktian akses berlaku untuk kredensial pemeriksaan. Gunakan permalink SHA sebagai bukti dan tautan branch aktif sebagai navigasi. Salinan lokal dengan remote dan SHA yang sama dapat dibaca melalui `git show <SHA>:<path>` untuk file, atau `git ls-tree <SHA> -- <path>` untuk direktori.
+Pada 14 Desember 2026, pemeriksaan Git mencocokkan `origin` lokal dengan GitHub dan membandingkan HEAD dengan `refs/heads/main` yang diiklankan remote. Pengambilan Git dari repositori sementara berhasil untuk 12 commit terpin. Tree remote cocok dengan tree lokal, path permalink ditemukan pada commit yang dituju, dan sampel file pada pin yang memiliki tautan file dapat dibaca dari remote. Pembuktian akses berlaku untuk kredensial pemeriksaan. Gunakan permalink SHA sebagai bukti dan checkout lokal untuk navigasi kerja. Salinan lokal dengan remote dan SHA yang sama dapat dibaca melalui `git show <SHA>:<path>` untuk file, atau `git ls-tree <SHA> -- <path>` untuk direktori.
 
 | Repository dan snapshot | Path terpilih, hubungan dan perlakuan awal | Akses |
 |---|---|---|
