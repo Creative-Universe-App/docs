@@ -4,7 +4,7 @@ Gunakan panduan ini untuk menilai perubahan, menentukan pemilik review, dan mera
 
 ## Discovery sesuai tugas
 
-1. Temukan root lokal dengan `git rev-parse --show-toplevel` bila perlu. Baca `AGENTS.md` root jika belum dimuat dan ikuti instruksi pada path terkait. Ikuti jadwal [Git Synchronization](#git-synchronization) untuk pengecekan repo.
+1. Temukan root lokal dengan `git rev-parse --show-toplevel` bila perlu. Baca `AGENTS.md` root jika belum dimuat dan ikuti instruksi pada path terkait.
 2. Ikuti peta `AGENTS.md` ke indeks, aturan, source, dan tes yang relevan. Pakai `git ls-files` atau `git grep -n` dengan path terbatas bila perlu. Discovery cukup saat perilaku, pemilik review, target perubahan, dan bukti penerimaan sudah jelas.
 3. Buka [Knowledge Base](README.md) untuk satu alur bisnis terdampak, [Open Decisions](OPEN_DECISIONS.md) untuk klaim yang belum disahkan atau bertentangan, dan [Architecture Baseline](ARCHITECTURE_BASELINE.md) untuk batas integrasi, lingkungan, atau rilis. Buka audit, feasibility, dan legacy hanya jika bukti atau provenance diperlukan dan akses tersedia.
 4. Gunakan checkout repo terkait yang tersedia di folder proyek, termasuk perubahan lokalnya. Untuk rujukan branch GitHub di dokumen lama, buka path yang sama pada checkout lokal. Jika sumber lokal tak bisa dibuka, catat repo/path atau pin, klaim yang belum terbukti, dan pekerjaan yang tertahan. Lanjutkan bagian independen.
@@ -55,7 +55,9 @@ Pakai Git, Markdown, dan pemeriksaan repo yang tersedia. Tambahkan pemeriksaan o
 
 ### Git Synchronization
 
-Jalankan langkah cek dan sinkronisasi sekali di awal sesi percakapan untuk repo terkait. Gunakan checkout lokal yang sama pada instruksi berikutnya. Ulangi hanya jika pengguna meminta cek atau sync. Di Desktop dan Cloud, gunakan perintah Git standar tanpa automasi latar belakang atau skrip khusus.
+Jalankan cek dan sinkronisasi sekali untuk repo terkait pada permintaan pertama di chat baru. Pada permintaan berikutnya, gunakan checkout lokal dan jalankan cek atau sync hanya jika diminta, termasuk saat repo lain baru masuk lingkup. Di Desktop dan Cloud, gunakan perintah Git standar tanpa automasi latar belakang atau skrip khusus.
+
+Sertakan status branch dan keselarasan dengan remote dalam jawaban hanya jika pengguna meminta status atau operasi Git, atau jika ada kendala Git yang berdampak pada tugas.
 
 1. Periksa branch dan working tree dengan `git status --short --branch`, lalu catat `HEAD`. Gunakan `git remote -v` jika perlu mengenali remote. Jalankan `git fetch` dan bandingkan `HEAD` dengan ref remote terbaru yang menjadi acuan. Laporkan fetch yang gagal atau ref yang belum jelas sebelum mencoba sinkronisasi. Untuk permintaan cek update, berhenti di langkah ini.
 2. Sinkronkan hanya jika branch aktif bisa fast-forward ke ref acuan dengan perubahan lokal tetap utuh. Gunakan `git merge --ff-only --no-autostash --no-overwrite-ignore <ref-remote>`. Jangan otomatis pindah branch, stash, reset, rebase, atau menimpa perubahan lokal. Jika perubahan lokal menghalangi fast-forward, pertahankan working tree dan laporkan penghalangnya.
