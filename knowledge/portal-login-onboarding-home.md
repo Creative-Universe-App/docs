@@ -59,6 +59,23 @@ Route Portal development memerlukan profil Laravel lokal, loopback, SQLite, sesi
 | **Bukti historis · persetujuan lewat HTTP** | Setelah Admin dev menyetujui pemohon `pending`, sesi pemohon membuka Home sebagai `creative_designer` dan cookie terbatas lama ditolak. Transisi otomatis di browser setelah keputusan belum dibuktikan. Probe pembanding mode production memberi 404 JSON pada endpoint Portal yang diuji. [Laporan PoC](../feasibility/FRONTEND_BACKEND_INTEGRATION.md#bukti-poc-terisolasi) |
 | **Bukti historis · M1-ACCEPT** | Receipt melaporkan regresi lokal SQLite 150 tes/3.826 asersi dan 68 migrasi, termasuk G01 dengan provider sintetis dan katalog lokal. Penerimaan penuh M1 masih terbuka. [Receipt lokal][receipt] |
 
+### Checkpoint Login, Home, dan Account
+
+Project Owner menyatakan empat area berikut sudah sesuai harapan pada checkpoint ini. Revisi acuan checkpoint adalah frontend `fce7ea9` dan backend staging `0fc0105`. Pengukuran browser di bawah berasal dari putaran sebelumnya dengan akun fixture Portal. Cakupan checkpoint terbatas pada empat area ini.
+
+| Area | Perilaku yang ditinjau |
+|---|---|
+| `/login` | Bootstrap CSRF dimulai saat Login dibuka. Login berhasil menuju Home dan memulai verifikasi sesi sambil halaman dimuat. |
+| `/` | Home menunggu sesi terverifikasi. Saat koneksi tersendat, spinner tetap tampil dan pemeriksaan diulang otomatis. Sesi yang ditolak mengarah ke Login. |
+| `/account` | My Profile menampilkan identitas dan data profil dari Laravel melalui sesi Portal yang sama. |
+| `/account/settings` | Profile, Security, dan Preferences berbagi padding bawah 32 px plus safe area bila ada. Membuka Preferences mempertahankan tema aktif. Di desktop mulai 1400 px, logo Crea berada 64 px dari kiri dengan atau tanpa hamburger dan padding kanan Navbar sama-sama 64 px. Hamburger tetap sejajar dengan rail SideNav saat diciutkan. |
+
+Enam putaran Chrome per lingkungan memakai desktop 1440 × 900 dan mobile 390 × 844. POST login memerlukan 231–285 ms di Laravel lokal dengan MariaDB 10.5.29 dan 459–562 ms di Laravel cPanel. Waktu dari submit sampai Home tampil adalah 0,75–0,87 detik secara lokal dan 1,17–16,19 detik lewat cPanel. Uji koneksi langsung ke cPanel juga mengalami timeout sebelum TCP terbentuk. Angka ini adalah sampel development dengan akun fixture.
+
+Frontend development kembali memakai Laravel staging cPanel. Rilis backend dari `main` melewati GitHub Actions dan cron auto-pull. Beri jeda awal 1–2 menit, lalu konfirmasi revisi yang sudah ditarik di Gitweb cPanel sebelum mengukur. Validasi akun Doran asli, hasil static export, dan kesiapan produksi tetap berada pada gerbang pengujian masing-masing. [Panduan gateway staging](../../frontend/CLOUD_PREVIEW.md#api-laravel-staging) · [Detail Account Settings](../../frontend/docs/features/account.md) · [Panduan rilis backend](../../backend/README.md#target-cpanel)
+
+Setelah beralih kembali ke cPanel, uji HTTP melalui Next.js menerima `204` untuk CSRF dan logout serta `200` untuk login, sesi, Home, profil, perangkat, riwayat masuk, dan preferensi. CSRF memakan 17,60 detik dari klien dengan 227 ms di Laravel. POST login memakan 556 ms di Laravel pada sampel ini.
+
 ## Setelah onboarding · lifecycle akun
 
 **Usulan · FND-03.** Cakupan profil, perangkat, suspend/resume, perpindahan, resign dan reaktivasi memerlukan izin yang mengikuti status terkini. Review pemilik proses menentukan relasi delegasi, serah tugas, pemulihan dan histori yang dapat dibaca. Tes development memeriksa pencabutan sesi saat suspend, prasyarat resign/reaktivasi dan scope reviewer. [PRD Fondasi][lifecycle-prd] · [Route lifecycle][lifecycle-routes] · [Tes onboarding dan lifecycle][be-onboarding-test] · [KD-03–05](../OPEN_DECISIONS.md#kd-03--sesi-dan-pemulihan-akun)
