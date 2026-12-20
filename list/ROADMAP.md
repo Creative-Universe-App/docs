@@ -4,13 +4,28 @@
 
 Urutan ini adalah rekomendasi pengembangan produk. Nomor tahap di sini terpisah dari fase tata kelola dalam [Master Plan](../MASTER_PLAN.md). Cakupan pilot, penerima UAT dan tanggal tetap mengikuti [KD-02](../OPEN_DECISIONS.md#kd-02--cakupan-pilot-dan-uat). Gunakan hasil QA dan kapasitas tim untuk menentukan tanggal setelah cakupan dipilih.
 
-## Pekerjaan terdekat
+## QA dari awal
 
-1. **Tuntaskan QA yang sudah dimulai.** Uji [Messages](07-messages.md) memakai dua akun aktif yang boleh saling berkirim. Bila kontak kosong, periksa jenis identitas dan peran sebelum mengubah UI. Catat kondisi penerima dan respons tanpa identitas pribadi.
-2. **Uji satu percakapan dari dua sisi.** Buat thread, kirim teks dan lampiran, buka di akun kedua, balas, muat ulang, unduh, arsipkan lalu kirim lagi. Putuskan koneksi saat mengirim dan pastikan retry menghasilkan satu pesan. Bedakan status baca thread dan [notifikasi](06-notifications.md).
-3. **Bila pasangan belum tersedia**, uji FND-001–008 dan ACC-001–007 di mobile. Siapkan event uji yang berizin untuk NTF-001–006. Uji daftar kosong terpisah dari kegagalan jaringan atau mutasi.
-4. **Prioritas implementasi berikutnya** adalah ONB-007–010. Pengguna Creative yang pending perlu pemeriksa sebelum bisa bekerja. Verifikasi scope reviewer, izin staging dan audit keputusan terlebih dulu. Bangun antrean minimal tanpa menunggu seluruh dashboard.
-5. **Hubungkan Home bertahap.** Pertahankan shell responsif. Pakai proyeksi server untuk modul, tindakan dan pekerjaan yang benar-benar ditampilkan. Periksa link yang dijeda sebelum menampilkan tujuan. Jangan menunggu semua modul selesai untuk menguji satu alur.
+Mulai ulang pemeriksaan dari tahap 01, termasuk fitur yang sudah pernah dicoba. Pertahankan status implementasi dan catat hasil pengujian baru per ID.
+
+### Tahap 01 — Fondasi, login dan sesi
+
+1. **Buka `/login` tanpa sesi aktif di mobile.** Periksa tata letak, fokus input, keyboard, tampilkan sandi dan validasi. Pada koneksi lambat, indikator harus muncul segera setelah submit valid dan klik kedua tidak boleh mengirim ulang. Gunakan FND-006, FND-013 dan AUT-001–002 serta AUT-007.
+2. **Coba kedua jalur login.** Uji akun lokal dan Doran secara terpisah. Cek sandi salah, login berhasil dan tujuan sesuai status akun. Gunakan AUT-002–006. Untuk pemeriksaan navigasi, pilih akun yang sudah selesai onboarding.
+3. **Periksa fondasi setelah masuk.** Buka Home → Account → Settings → Home. Amati logo, navbar, drawer profil, hamburger, skeleton dan tombol Back. Ulangi saat jaringan lambat. Catat kedipan, pergeseran konten dan permintaan berulang pada FND-001–008.
+4. **Periksa batas sesi.** Reload, simulasikan koneksi terputus, uji sesi kedaluwarsa, lalu logout dan tekan Back. Masuk dengan akun lain dan pastikan profil sebelumnya tidak muncul. Gunakan AUT-004–005, AUT-010, FND-008 dan FND-012.
+5. **Catat temuan sebelum melanjutkan.** Tinjau sisa ID pada kedua checklist. Pisahkan kegagalan yang bisa diulang dari skenario yang tertahan oleh akun, izin atau keputusan. Prioritaskan perbaikan P0 dan uji ulang kasus yang gagal.
+
+### Tahap 02 — Onboarding, Account dan Home
+
+- Uji jalur non-Creative dan Creative dari pengisian sampai keputusan. Untuk ONB-007–010, verifikasi izin pemeriksa, akses staging dan riwayat keputusan.
+- Uji data profil, foto, divisi, keamanan dan preferensi di Account. Periksa hasil setelah reload dan saat kembali dari Home.
+- Cocokkan isi Home dengan role dan izin akun. Periksa tujuan yang dijeda sebelum mengaktifkan shortcut.
+
+### Tahap 03 — Notifications lalu Messages
+
+- Siapkan event uji untuk NTF-001–006. Bedakan daftar kosong dari kegagalan jaringan. Periksa perubahan status di halaman dan navbar.
+- Setelah itu, gunakan dua akun yang boleh saling berkirim. Bila kontak kosong, periksa jenis identitas dan peran. Buat percakapan, kirim teks dan lampiran, balas dari akun kedua, muat ulang, unduh, arsipkan lalu kirim lagi. Pastikan retry menghasilkan satu pesan dan status baca thread terpisah dari notifikasi.
 
 ## Tahap dan syarat beralih
 
