@@ -86,3 +86,15 @@ Frontend `bd95db5` dan backend `5843bef`, Next.js dan Laravel pada loopback deng
 | AUT-006 | Navigasi browser untuk status `pending` masih terbuka. Tes backend onboarding mencakup status menunggu dengan data sintetis. Form onboarding akun Doran tidak dikirim. |
 
 Tes backend terarah `DevelopmentPortalLoginTest|OnboardingTest` selesai dengan 299 asersi, 21 peringatan, dan tanpa asersi gagal setelah konfigurasi kunci aplikasi lokal. Bukti Doran ini berlaku untuk profil development yang diuji. Penerimaan integrasi resmi mengikuti [KD-06](../OPEN_DECISIONS.md#kd-06--kontrak-identitas-doran).
+
+### Pelengkap QA 01.01 pada viewport lg
+
+Chrome DevTools MCP pada Chromium headless 1152×800 CSS px. Frontend `ff27bb1`, backend `5843bef`, Portal development loopback dengan SQLite sementara dan data sintetis. Pemeriksa pelaksana Codex.
+
+| ID | Hasil |
+|---|---|
+| AUT-007 | Form muat tanpa overflow horizontal. Tab mengikuti Username → Password → Show password → Sign in. Space menampilkan dan menyembunyikan sandi. Enter pada form kosong menampilkan kedua pesan validasi. Username berisi spasi ditolak. Kedua kasus tidak mengirim POST login. |
+| FND-006 | Pada Slow 3G, indikator terlihat pada pemeriksaan pertama setelah submit valid dan tombol nonaktif. Klik ganda menghasilkan satu POST login dengan respons `401` untuk sandi sintetis yang salah. |
+| AUT-001 | Proxy loopback memilih jalur validasi token Laravel. Setelah sesi sintetis kedaluwarsa, browser menerima dan menampilkan pesan `419`. Percobaan berikutnya mengambil token baru (`204`), login berhasil (`200`), dan membuka Home. |
+
+Uji ulang 01.01 lulus pada profil ini. Penerimaan pemilik masih terbuka.
