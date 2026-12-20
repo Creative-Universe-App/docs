@@ -2,7 +2,7 @@
 
 [Checklist](README.md) · [Progres](PROGRESS.md) · [Hambatan](OPEN-ISSUES.md)
 
-Urutan ini adalah rekomendasi pengembangan produk. Nomor tahap di sini terpisah dari fase tata kelola dalam [Master Plan](../MASTER_PLAN.md). Cakupan pilot, penerima UAT dan tanggal tetap mengikuti [KD-02](../OPEN_DECISIONS.md#kd-02--cakupan-pilot-dan-uat). Gunakan hasil QA dan kapasitas tim untuk menentukan tanggal setelah cakupan dipilih.
+Roadmap ini menjadi rujukan urutan implementasi dan QA produk. Fase tata kelola dan gerbang penerimaan proyek mengikuti [Master Plan](../MASTER_PLAN.md). Cakupan pilot, penerima UAT dan tanggal tetap mengikuti [KD-02](../OPEN_DECISIONS.md#kd-02--cakupan-pilot-dan-uat). Gunakan hasil QA dan kapasitas tim untuk menentukan tanggal setelah cakupan dipilih.
 
 ## QA dari awal
 
@@ -16,32 +16,21 @@ Mulai ulang pemeriksaan dari tahap 01, termasuk fitur yang sudah pernah dicoba. 
 4. **Periksa batas sesi.** Reload, simulasikan koneksi terputus, uji sesi kedaluwarsa, lalu logout dan tekan Back. Masuk dengan akun lain dan pastikan profil sebelumnya tidak muncul. Gunakan AUT-004–005, AUT-010, FND-008 dan FND-012.
 5. **Catat temuan sebelum melanjutkan.** Tinjau sisa ID pada kedua checklist. Pisahkan kegagalan yang bisa diulang dari skenario yang tertahan oleh akun, izin atau keputusan. Prioritaskan perbaikan P0 dan uji ulang kasus yang gagal.
 
-### Tahap 02 — Onboarding, Account dan Home
-
-- Uji jalur non-Creative dan Creative dari pengisian sampai keputusan. Untuk ONB-007–010, verifikasi izin pemeriksa, akses staging dan riwayat keputusan.
-- Uji data profil, foto, divisi, keamanan dan preferensi di Account. Periksa hasil setelah reload dan saat kembali dari Home.
-- Cocokkan isi Home dengan role dan izin akun. Periksa tujuan yang dijeda sebelum mengaktifkan shortcut.
-
-### Tahap 03 — Notifications lalu Messages
-
-- Siapkan event uji untuk NTF-001–006. Bedakan daftar kosong dari kegagalan jaringan. Periksa perubahan status di halaman dan navbar.
-- Setelah itu, gunakan dua akun yang boleh saling berkirim. Bila kontak kosong, periksa jenis identitas dan peran. Buat percakapan, kirim teks dan lampiran, balas dari akun kedua, muat ulang, unduh, arsipkan lalu kirim lagi. Pastikan retry menghasilkan satu pesan dan status baca thread terpisah dari notifikasi.
-
 ## Tahap dan syarat beralih
 
 | Tahap | Kerjakan berurutan | Bukti sebelum menutup tahap |
 |---|---|---|
 | 01 | [Fondasi](01-foundation.md) → [Login](02-authentication.md) | Login lokal dan Doran pada profil yang diizinkan, refresh, sesi habis, logout dan pergantian pengguna tidak membocorkan cache. |
-| 02 | [Onboarding](03-onboarding.md) → [Account](04-account.md) → [Home](05-home-navigation.md) | Non-Creative langsung masuk. Creative pending hanya bisa lanjut setelah keputusan sah. Ubah foto dan preferensi, cek kembali dari sesi baru. |
-| 03 | [Notifications](06-notifications.md) → [Messages](07-messages.md) | Event nyata, baca dan arsip per akun, retry dan akses lampiran lulus. Uji percakapan milik modul saat modul pemicu tersedia. |
-| 04 | [Administrasi](08-administration.md) → [Pimpinan](09-management-dashboard.md) | Uji suspend, mutasi, perubahan role, reaktivasi dan audit. Jumlah tim mengikuti akses. Lengkapi widget domain saat sumbernya siap. |
+| 02 | [Onboarding](03-onboarding.md) → [Account](04-account.md) → [Home](05-home-navigation.md) | Uji jalur non-Creative dan Creative. Selesaikan approval minimum ONB-007–010, termasuk akses pemeriksa, penolakan dan histori. Account dan Home diuji sesuai role. Dashboard Admin lengkap mengikuti tahap 04. |
+| 03 | [Notifications](06-notifications.md) → [Messages](07-messages.md) | Uji event nyata dan perubahan status di halaman serta navbar. Uji pesan langsung dengan dua akun yang memenuhi izin. QA percakapan Design (MSG-012) mengikuti tahap 05 dan chat tiket (MSG-029) mengikuti tahap 11. |
+| 04 | [Administrasi](08-administration.md) → [Pimpinan](09-management-dashboard.md) | Uji suspend, mutasi, perubahan role, reaktivasi dan audit. Jumlah tim mengikuti akses. Uji tautan ke antrean Creative yang sudah tersedia sejak tahap 02. Hubungkan widget domain saat sumbernya siap. |
 | 05 | [Design](10-odcs-design.md) | Satu brief sampai diterima, lalu jalur revisi, penolakan, reassign, SLA, pembatalan dan pekerjaan khusus sesuai cakupan. |
-| 06 | [Video dan produksi bersama](11-odcs-video.md) → [Foto](12-odcs-photo.md) | Dua ACC brief Video dan ACC moodboard Foto diuji terpisah. PIC tidak bentrok, hanya versi final yang diterima. |
+| 06 | [Video dan produksi bersama](11-odcs-video.md) → [Foto](12-odcs-photo.md) | Mulai dari intake dan dua ACC brief Video (VID-011–017), lalu assignment dan pra-produksi (VID-021, VID-018–020). Uji ACC moodboard Foto secara terpisah. Buktikan agenda bebas bentrok dan penerimaan versi final. |
 | 07 | [Creative Space](13-creative-space.md) | Rapor terkunci sesudah terbit, izin HRD terpisah, mutasi anggota dan perubahan task tidak mengubah bukti lama. |
 | 08 | [Retail](14-retail-store.md) | Cabang unik → opening → tugas KV → ACC → pengiriman. Verifikasi laporan saat deadline bergeser atau tugas batal. |
 | 09 | [Form](15-form.md) | Draft, preview, terbit, isi, revisi, ekspor dan tutup menjaga versi serta hak akses. Aktivasi publik menunggu KD-17. |
 | 10 | [Crea AI](16-crea-ai.md) | Putuskan cakupan layanan. Jika diaktifkan, buktikan akses sesuai role, persistensi dan penanganan kegagalan model. |
-| 11 | [Support](17-support.md) | Uji tiket login dan reguler, dua petugas berebut klaim, handoff dan penutupan chat. Sambungkan ringkasan ke dashboard. |
+| 11 | [Support](17-support.md) | Uji tiket login dan reguler, dua petugas berebut klaim, handoff dan penutupan chat. Uji akses thread di Messages saat petugas berganti, lalu sambungkan ringkasan ke dashboard. |
 | 12 | [Rilis](18-production.md) | Penuhi bukti target, UAT, deployment, rollback dan persetujuan. Validasi migrasi sumber sebelum pengarsipan legacy. |
 
 ## Alur bisnis pertama yang disarankan
@@ -57,7 +46,7 @@ Retail dan Form dapat dikerjakan setelah izin yang relevan tersedia meski modul 
 
 ## Catatan QA per ID
 
-Uji setiap alur UI di seluruh rentang viewport yang didukung. Pilih ukuran yang mewakili setiap tata letak dan periksa kedua sisi breakpoint. Ubah ukuran jendela atau orientasi saat alur berlangsung. Pastikan konten tetap terbaca, tindakan tetap terjangkau dan input pengguna tidak hilang.
+Uji setiap alur UI di kelima rentang viewport yang didukung. Gunakan batas yang ditetapkan di [Responsive Grid frontend](../../frontend/docs/system/LAYOUT_GUIDELINES.md#3-responsive-grid). Pilih ukuran yang mewakili setiap tata letak dan periksa kedua sisi breakpoint. Ubah ukuran jendela atau orientasi saat alur berlangsung. Pastikan konten tetap terbaca, tindakan tetap terjangkau dan input pengguna tidak hilang.
 
 Periksa interaksi sesuai tampilan yang muncul, termasuk drawer, popover, navigasi satu panel dan split view. Gunakan sentuhan, mouse dan keyboard sesuai dukungan perangkat. Catat lebar × tinggi viewport dalam piksel CSS bersama hasil uji.
 

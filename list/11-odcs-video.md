@@ -6,7 +6,7 @@
 
 **Ketergantungan** — ADM-018, KD-14. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Mulai dari VID-011–017 lalu VID-021, 018–020. Agenda dan output juga dipakai Foto. Uji dua ACC pada versi yang sama sebelum menjadwalkan kru.
+**Catatan modul** — Assignment dan pra-produksi bergantung pada persetujuan versi brief. Agenda dan output juga dipakai Foto.
 
 ## Checklist
 

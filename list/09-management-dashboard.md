@@ -6,7 +6,7 @@
 
 **Ketergantungan** — ADM-001, ONB-007, KD-04, KD-12. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Pulihkan halaman management setelah scope server tersedia. Tampilkan bagian belum terhubung secara eksplisit. Isi modul yang baru tersedia di tahap berikutnya dijadwalkan ulang bersama modul pemilik.
+**Catatan modul** — Tandai widget yang masih menunggu data atau izin. Approval memakai ONB-007–010 dan ringkasan tiket memakai SUP-008.
 
 ## Checklist
 
@@ -27,7 +27,7 @@ Selesaikan kolom yang masih terbuka, lalu buktikan hasil berikut. Catat hasil ak
 
 - **MGT-001** — Hitung anggota sesuai role, periode dan cakupan aktual.
 - **MGT-002** — Baca saja dan jumlah konsisten dengan daftar.
-- **MGT-003** — Cek kembali hak dan status saat menuju objek.
+- **MGT-003** — Tampilkan ringkasan dan tautan dari dashboard dengan izin terkini. Aksi keputusan dilacak di [ONB-007–010](03-onboarding.md).
 - **MGT-004** — Ringkasan sesuai izin, detail mengikuti SUP-007.
 - **MGT-005** — Filter memakai data aktual, pergantian persona tidak memberi izin.
 - **MGT-006** — Tunjukkan sumber dan waktu data terakhir.

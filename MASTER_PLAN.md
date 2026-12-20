@@ -8,6 +8,8 @@ Master Plan ini menetapkan arah pengembangan Creative Universe, tanggung jawab e
 
 ## Fase pengembangan
 
+Fase di bawah melacak penerimaan proyek dan tata kelola. Urutan pekerjaan fitur dan QA mengikuti [Roadmap produk](list/ROADMAP.md).
+
 | Fase | Status | Hasil atau kriteria selesai |
 |---|---|---|
 | 01 — Workspace Initialization | Completed | Keempat repository organisasi dan sumber legacy tersedia di workspace. Struktur, remote, branch, dan status Git telah diperiksa. |

@@ -6,7 +6,7 @@
 
 **Ketergantungan** — ADM-011, ADM-018, bukti ODCS, KD-15. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Mulai dengan direktori dan profil kerja. Sahkan rubrik serta periode penilai sebelum memakai data nyata. Bandingkan rekaman laporan dengan task yang berubah sesudah terbit.
+**Catatan modul** — Sahkan rubrik serta periode penilai sebelum memakai data nyata. Bandingkan rekaman laporan dengan task yang berubah sesudah terbit.
 
 ## Checklist
 

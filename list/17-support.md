@@ -6,7 +6,7 @@
 
 **Ketergantungan** — MSG-029, NTF-008, KD-10, KD-12. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Fitur produk terakhir. Bedakan bantuan login dari tiket reguler. Komponen pelapor masih berupa prototype dan rute /support dijeda. Klaim dan pengalihan perlu dua petugas untuk pengujian.
+**Catatan modul** — Pisahkan tiket login dan tiket reguler. Klaim dan pengalihan perlu dua petugas. SUP-011 membuktikan klaim dan pembentukan thread. MSG-029 membuktikan akses percakapan dari Messages.
 
 ## Checklist
 

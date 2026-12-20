@@ -107,6 +107,8 @@ Antrean aktif memuat pertanyaan yang masih relevan, approver yang perlu dikonfir
 
 ## Execution plan Fase 04 — Knowledge Consolidation
 
+Bagian ini mendokumentasikan urutan konsolidasi pengetahuan Fase 04. Gunakan [Roadmap produk](list/ROADMAP.md) untuk urutan development dan QA aplikasi.
+
 Project Owner mengaktifkan rencana ini pada 14 Desember 2026. Konsolidasi dapat mencatat **no-go** produksi sebagai hasil sah. Integrasi aktual, setup Cloud, perubahan konfigurasi dan perakitan rilis mengikuti fase pemiliknya.
 
 | Subtahap | Scope dan dependencies | Deliverables | Acceptance criteria |

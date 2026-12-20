@@ -6,7 +6,7 @@
 
 **Ketergantungan** — ADM-018, MSG-012 untuk chat, KD-13. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Pilot usulan dimulai dari draft internal sampai hasil diterima. Gunakan kategori dan kalender sintetis sebelum parameter resmi disetujui. Pisahkan pekerjaan khusus dari jalur standar.
+**Catatan modul** — Gunakan kategori dan kalender sintetis selama parameter resmi menunggu persetujuan. Alur draft sampai serah terima mengikuti [Roadmap](ROADMAP.md#alur-bisnis-pertama-yang-disarankan).
 
 ## Checklist
 

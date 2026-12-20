@@ -6,7 +6,7 @@
 
 **Ketergantungan** — AUT-004, ONB-007, KD-03–05. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Aktifkan pembacaan daftar dan audit lebih dahulu. Setelah itu uji tiap aksi sensitif pada target yang boleh dan tidak boleh dikelola. Antrean persetujuan mengikuti ONB-007–010.
+**Catatan modul** — Uji aksi sensitif pada target yang boleh dan tidak boleh dikelola. Antrean persetujuan memakai ONB-007–010 dari [Onboarding](03-onboarding.md).
 
 ## Checklist
 

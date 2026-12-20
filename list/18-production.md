@@ -6,7 +6,7 @@
 
 **Ketergantungan** — B1–B7, KD-01–11, Master Plan fase 07–08. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Mulai verifikasi target sejak awal. Tiga kemampuan administrasi staging dan artefak backend sekarang dicatat terpisah di indeks. Penerimaan rilis memerlukan bukti pada pasangan revisi kandidat.
+**Catatan modul** — Penerimaan rilis memerlukan bukti pada pasangan revisi kandidat. Operasi staging dan artefak backend tercatat di [indeks](README.md#profil-backend-dan-alat-pengembangan).
 
 ## Checklist
 

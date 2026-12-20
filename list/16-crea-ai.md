@@ -6,7 +6,7 @@
 
 **Ketergantungan** — HOM-014, KD-10, persetujuan ruang lingkup AI. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Halaman dijeda. Interaksi menggunakan state lokal dan jawaban simulasi. Tetapkan sumber data, penyedia, biaya dan kebijakan penyimpanan sebelum mengirim data keluar.
+**Catatan modul** — Halaman dijeda dan jawaban masih simulasi. Tetapkan sumber data, penyedia, biaya dan kebijakan penyimpanan sebelum mengirim data keluar.
 
 ## Checklist
 

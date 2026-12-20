@@ -2,7 +2,7 @@
 
 [Indeks](README.md) · [Urutan kerja](ROADMAP.md) · [Hambatan](OPEN-ISSUES.md)
 
-**Urutan QA** — Ulangi dari [tahap 01](ROADMAP.md#qa-dari-awal). Angka implementasi tetap mengikuti bukti kode. Perbarui kolom QA setelah hasil tiap ID diterima.
+Ringkasan ini dihitung dari [checklist modul](README.md#daftar-modul). Catat hasil dan status QA di modul pemilik. Gunakan [Roadmap](ROADMAP.md) untuk menentukan pekerjaan berikutnya.
 
 **Cara membaca** — Pembilang hanya ✅. Penyebut mencakup semua item modul yang relevan untuk kolom itu, termasuk parsial, tertahan dan usulan. ➖ dikeluarkan. Persentase dibulatkan ke satuan terdekat. Satu ID berbobot satu tanpa memperhitungkan besar pekerjaan. Gunakan angka ini untuk melihat cakupan, bukan untuk memperkirakan sisa hari.
 

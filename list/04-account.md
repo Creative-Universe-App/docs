@@ -6,7 +6,7 @@
 
 **Ketergantungan** — AUT-004, KD-03, KD-04. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Uji /account dan /account/settings dengan role berbeda. Perubahan password memerlukan profil khusus dan dikecualikan oleh middleware staging.
+**Catatan modul** — Perubahan password memerlukan profil khusus dan dikecualikan oleh middleware staging.
 
 ## Checklist
 

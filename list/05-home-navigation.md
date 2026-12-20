@@ -6,7 +6,7 @@
 
 **Ketergantungan** — AUT-004, ONB-003, KD-07, KD-12. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Hubungkan proyeksi Home per bagian. Home saat ini memetakan role sesi dan memakai konfigurasi lokal untuk isi workspace. Periksa tautan ke halaman yang dijeda sebelum mengaktifkan shortcut.
+**Catatan modul** — Home memakai role sesi dan konfigurasi lokal untuk isi workspace. Periksa tautan ke halaman yang dijeda sebelum mengaktifkan shortcut.
 
 ## Checklist
 

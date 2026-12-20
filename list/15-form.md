@@ -6,7 +6,7 @@
 
 **Ketergantungan** — AUT-004, KD-10, KD-17. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Mulai dengan pengisian internal. Verifikasi akses definisi terbit untuk responden login, karena route public, draft dan endpoint fixture fill memiliki fungsi berbeda. Tahan publikasi eksternal sampai keputusan keamanan.
+**Catatan modul** — Bedakan route publik, draft dan fixture fill saat menguji responden login. Aktivasi eksternal mengikuti KD-17.
 
 ## Checklist
 

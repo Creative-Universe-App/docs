@@ -6,7 +6,7 @@
 
 **Ketergantungan** — AUT-004, KD-10, KD-12. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Siapkan dua penerima dan lebih dari satu halaman event. Feed kosong tidak membuktikan tindakan mutasi. Cek perubahan pada halaman dan navbar di sesi yang sama.
+**Catatan modul** — Siapkan dua penerima dan lebih dari satu halaman event. Uji mutasi dengan item terisi dan periksa halaman serta navbar dalam sesi yang sama.
 
 ## Checklist
 

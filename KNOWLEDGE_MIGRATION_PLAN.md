@@ -121,6 +121,8 @@ Untuk empat repo legacy lainnya, disposition tetap mengikuti tabel sebelumnya. R
 
 ## Urutan kerja dan dependensi
 
+Urutan ini berlaku untuk konsolidasi pengetahuan Fase 04. Pekerjaan fitur dan QA aplikasi mengikuti [Roadmap produk](list/ROADMAP.md).
+
 Urutan berikut memprioritaskan konsolidasi pengetahuan. Urutan pilot produk dan rilis diputuskan melalui [KD-02](OPEN_DECISIONS.md#kd-02--cakupan-pilot-dan-uat).
 
 | Urutan | Dependensi dan hasil yang diperiksa |

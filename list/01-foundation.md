@@ -6,7 +6,7 @@
 
 **Ketergantungan** — KD-07, B2. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Buka `/login` tanpa sesi aktif. Periksa tampilan awal, indikator loading dan respons tombol. Setelah login, uji navigasi Home → Account → Settings → Home lewat koneksi lambat. Rekam permintaan berulang dan pergeseran konten sebelum mengoptimalkan.
+**Catatan modul** — Gunakan skenario awal di [Roadmap](ROADMAP.md#qa-dari-awal). Rekam permintaan berulang dan pergeseran konten sebelum mengoptimalkan.
 
 ## Checklist
 

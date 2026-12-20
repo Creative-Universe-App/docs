@@ -6,7 +6,7 @@
 
 **Ketergantungan** — AUT-004, KD-04, KD-10, KD-12. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Mulai dengan dua akun yang lolos activeAccounts(). Akun lokal dev-portal tidak masuk kueri tersebut. Uji penerima dan pengirim bergantian. Provider live mengabaikan replyToId, edit, pin, hapus dan pembuatan grup.
+**Catatan modul** — Siapkan dua akun yang lolos `activeAccounts()` untuk QA pesan langsung. Uji kirim, balas, reload, unduh, arsip, pesan baru dan retry. Provider live mengabaikan `replyToId`, edit, pin, hapus dan pembuatan grup. Lihat [hambatan pengujian](OPEN-ISSUES.md#hambatan-menurut-tahap).
 
 ## Checklist
 
@@ -75,7 +75,7 @@ Selesaikan kolom yang masih terbuka, lalu buktikan hasil berikut. Catat hasil ak
 - **MSG-026** — Validasi gambar dan pelepasan URL saat draft dibuang.
 - **MSG-027** — Tentukan izin perangkat serta kebijakan media.
 - **MSG-028** — Tentukan privasi dan mekanisme delivery terpisah dari posisi baca.
-- **MSG-029** — Akses mengikuti petugas aktif dan status tiket.
+- **MSG-029** — Dari Messages, uji akses thread setelah klaim, alih petugas dan penutupan tiket. Pembentukan thread dilacak di [SUP-011](17-support.md).
 - **MSG-030** — Kontrak saat ini hanya menerima dua jenis referensi di MSG-011.
 
 ## API Portal

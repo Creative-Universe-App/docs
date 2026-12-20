@@ -6,7 +6,7 @@
 
 **Ketergantungan** — AUT-004, KD-04, KD-05. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Utamakan jalur pending hingga keputusan. API pemeriksa belum diizinkan pada staging. Dashboard Admin memakai antrean yang sama.
+**Catatan modul** — API pemeriksa belum diizinkan pada staging. Dashboard Admin memakai antrean dan keputusan ONB-007–010 yang sama.
 
 ## Checklist
 

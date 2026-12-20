@@ -6,7 +6,7 @@
 
 **Ketergantungan** — VID-011–016, KD-14. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Gunakan intake, agenda VID-001–004 dan output VID-005–009 yang sama. Uji khusus Foto agar keputusan moodboard tidak mengikuti aturan dua ACC Video.
+**Catatan modul** — Gunakan intake, agenda VID-001–004 dan output VID-005–009 yang sama. Uji keputusan moodboard sesuai alur Foto.
 
 ## Checklist
 

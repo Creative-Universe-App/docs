@@ -2,34 +2,32 @@
 
 [Urutan kerja](ROADMAP.md) · [Progres per modul](PROGRESS.md) · [Hambatan dan keputusan](OPEN-ISSUES.md) · [Knowledge Base](../README.md)
 
-**Mulai dari tahap 01** — Ikuti [langkah QA dari awal](ROADMAP.md#qa-dari-awal) untuk memeriksa [fondasi](01-foundation.md), lalu [login dan sesi](02-authentication.md). Lanjutkan ke Onboarding, Account dan Home pada tahap 02. Notifications dan Messages masuk tahap 03.
+**Mulai dari [QA tahap 01](ROADMAP.md#qa-dari-awal).** Urutan dan dependensi pekerjaan mengikuti [Roadmap](ROADMAP.md). Gunakan [peta rujukan](../GOVERNANCE.md#rujukan-kerja) untuk memilih pedoman yang berlaku.
 
 Inventaris ini memuat **314 kemampuan produk dan fondasi** serta **15 pemeriksaan rilis**. Urutan dan kriteria merupakan usulan kerja. Master Plan dan keputusan pemilik tetap menjadi acuan persetujuan. Setiap kemampuan memiliki satu ID utama. Controller, tombol dan endpoint pendukung tidak dihitung sebagai fitur terpisah bila melayani tindakan yang sama.
 
-**Cakupan QA** — Semua alur UI mencakup seluruh viewport yang didukung. Ikuti [panduan pengujian per ID](ROADMAP.md#catatan-qa-per-id).
-
 ## Daftar modul
 
-| Modul | ID | Langkah awal |
-|---|---:|---|
-| [Fondasi antarmuka](01-foundation.md) | 14 | Buka `/login` tanpa sesi aktif. Periksa tampilan awal, indikator loading dan respons tombol. |
-| [Login dan sesi](02-authentication.md) | 12 | Uji dua jalur login dengan identitas uji berizin dan pastikan akun lokal tidak dialihkan ke provider saat password salah. |
-| [Onboarding dan persetujuan](03-onboarding.md) | 11 | Utamakan jalur pending hingga keputusan. |
-| [Profil dan pengaturan](04-account.md) | 16 | Uji /account dan /account/settings dengan role berbeda. |
-| [Home dan navigasi](05-home-navigation.md) | 14 | Hubungkan proyeksi Home per bagian. |
-| [Notifikasi](06-notifications.md) | 13 | Siapkan dua penerima dan lebih dari satu halaman event. |
-| [Messages](07-messages.md) | 30 | Mulai dengan dua akun yang lolos activeAccounts(). |
-| [Administrasi akun dan operasi](08-administration.md) | 18 | Aktifkan pembacaan daftar dan audit lebih dahulu. |
-| [Dashboard pimpinan](09-management-dashboard.md) | 8 | Pulihkan halaman management setelah scope server tersedia. |
-| [ODCS Design](10-odcs-design.md) | 53 | Pilot usulan dimulai dari draft internal sampai hasil diterima. |
-| [ODCS Video dan produksi bersama](11-odcs-video.md) | 25 | Mulai dari VID-011–017 lalu VID-021, 018–020. |
-| [ODCS Foto](12-odcs-photo.md) | 7 | Gunakan intake, agenda VID-001–004 dan output VID-005–009 yang sama. |
-| [Creative Space](13-creative-space.md) | 15 | Mulai dengan direktori dan profil kerja. |
-| [Retail Store](14-retail-store.md) | 25 | Mulai dari master cabang dan histori opening, lalu tugas KV. |
-| [Form](15-form.md) | 20 | Mulai dengan pengisian internal. |
-| [Crea AI](16-crea-ai.md) | 16 | Halaman dijeda. |
-| [Help and Support](17-support.md) | 17 | Fitur produk terakhir. |
-| [Kesiapan rilis dan operasi](18-production.md) | 15 | Mulai verifikasi target sejak awal. |
+| Modul | Jumlah item |
+|---|---:|
+| [Fondasi antarmuka](01-foundation.md) | 14 |
+| [Login dan sesi](02-authentication.md) | 12 |
+| [Onboarding dan persetujuan](03-onboarding.md) | 11 |
+| [Profil dan pengaturan](04-account.md) | 16 |
+| [Home dan navigasi](05-home-navigation.md) | 14 |
+| [Notifikasi](06-notifications.md) | 13 |
+| [Messages](07-messages.md) | 30 |
+| [Administrasi akun dan operasi](08-administration.md) | 18 |
+| [Dashboard pimpinan](09-management-dashboard.md) | 8 |
+| [ODCS Design](10-odcs-design.md) | 53 |
+| [ODCS Video dan produksi bersama](11-odcs-video.md) | 25 |
+| [ODCS Foto](12-odcs-photo.md) | 7 |
+| [Creative Space](13-creative-space.md) | 15 |
+| [Retail Store](14-retail-store.md) | 25 |
+| [Form](15-form.md) | 20 |
+| [Crea AI](16-crea-ai.md) | 16 |
+| [Help and Support](17-support.md) | 17 |
+| [Kesiapan rilis dan operasi](18-production.md) | 15 |
 
 ## Legenda
 
@@ -72,4 +70,4 @@ Audit statis atas dokumen terlacak, kode rute, konsumen, layanan dan contoh tes.
 
 ## Cara memperbarui
 
-Gunakan ID saat mencatat pekerjaan, misalnya MSG-004. Perbarui status, bukti, [progres](PROGRESS.md), [hambatan](OPEN-ISSUES.md) dan urutan bila dependensi berubah. Tautkan kontrak atau tes baru pada modul pemilik. Pertahankan ID lama dan tambahkan ID baru di akhir. Ikuti [tata kelola](../GOVERNANCE.md).
+Gunakan ID saat mencatat pekerjaan, misalnya MSG-004. Catat status dan bukti di checklist modul, lalu hitung ulang ringkasannya di [Progres](PROGRESS.md). Catat temuan yang menahan pekerjaan di [Hambatan](OPEN-ISSUES.md). Jika urutan berubah, perbarui [Roadmap](ROADMAP.md). Tautkan kontrak atau tes baru pada modul pemilik. Pertahankan ID lama dan tambahkan ID baru di akhir. Ikuti [tata kelola](../GOVERNANCE.md).

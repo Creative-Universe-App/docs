@@ -6,7 +6,7 @@
 
 **Ketergantungan** — ADM-018, KD-16. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Mulai dari master cabang dan histori opening, lalu tugas KV. Pakai cabang duplikat, perubahan PIC dan revisi deadline sebagai kasus penerimaan.
+**Catatan modul** — Gunakan cabang duplikat, perubahan PIC dan revisi deadline sebagai kasus penerimaan. Tugas KV bergantung pada data cabang.
 
 ## Checklist
 

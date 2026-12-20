@@ -2,6 +2,19 @@
 
 Gunakan panduan ini untuk menilai perubahan, menentukan pemilik review, dan merawat dokumen di repo pemilik. Pembagian tanggung jawab mengikuti [Architecture Baseline](ARCHITECTURE_BASELINE.md#1-keputusan-arsitektur-yang-disetujui).
 
+## Rujukan kerja
+
+| Yang dicari | Rujukan utama |
+|---|---|
+| Urutan implementasi dan QA produk | [Roadmap](list/ROADMAP.md). Baca bersama [checklist modul](list/README.md) untuk ID, kriteria penerimaan dan bukti. |
+| Ringkasan status dan hambatan | [Progres](list/PROGRESS.md) merangkum checklist. [Hambatan](list/OPEN-ISSUES.md) mencatat temuan yang memengaruhi pelaksanaan. |
+| Fase proyek, gerbang rilis dan keputusan resmi | [Master Plan](MASTER_PLAN.md), [Architecture Baseline](ARCHITECTURE_BASELINE.md) dan [Open Decisions](OPEN_DECISIONS.md). |
+| Kebutuhan, aturan bisnis dan izin | [Catatan domain](README.md#alur-produk) dan keputusan yang dirujuk di dalamnya. |
+| Standar frontend | [Pedoman frontend](../frontend/AGENTS.md) mengarahkan ke standar komponen, layout, breakpoint dan keputusan desain di repo pemilik. |
+| Standar backend | [Pedoman backend](../backend/AGENTS.md) mengarahkan ke arsitektur, penamaan dan kontrak di repo pemilik. |
+
+Perbarui aturan di dokumen pemiliknya dan pakai tautan saat aturan itu dirujuk dari tempat lain. Catatan feasibility, audit dan penerimaan lama menyimpan hasil pada revisi serta lingkungan yang tercatat.
+
 ## Discovery sesuai tugas
 
 1. Temukan root lokal dengan `git rev-parse --show-toplevel` bila perlu. Baca `AGENTS.md` root jika belum dimuat dan ikuti instruksi pada path terkait.

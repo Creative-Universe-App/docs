@@ -6,7 +6,7 @@
 
 **Ketergantungan** — FND-007, KD-03, KD-06, B3. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Urutan kerja** — Uji dua jalur login dengan identitas uji berizin dan pastikan akun lokal tidak dialihkan ke provider saat password salah. Kontrak identitas resmi tetap terbuka.
+**Catatan modul** — Kontrak identitas resmi mengikuti KD-06. Uji sandi lokal yang salah tanpa beralih ke Doran.
 
 ## Checklist
 
