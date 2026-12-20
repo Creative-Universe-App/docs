@@ -61,4 +61,16 @@ Tambahkan awalan `/api/portal`. Kolom staging mengikuti izin middleware pada rev
 
 [Daftar sumber teknis dan profil](README.md#bukti)
 
-Belum ada penerimaan QA per ID yang dicatat pada snapshot ini. Tambahkan tanggal, ID, revisi, lingkungan, peran, perangkat, tindakan, hasil aktual, bukti aman dan pemeriksa saat uji dilakukan.
+### QA tahap 01, urutan 1 · 20 Desember 2026
+
+Chrome DevTools MCP pada Chromium headless. Frontend `c668c82`, backend `5843bef`, Portal development lokal dengan SQLite terisolasi. Peran awal pengunjung tanpa sesi, dengan data sintetis. Pemeriksa pelaksana Codex. Penerimaan pemilik masih terbuka.
+
+| ID | Skenario dan hasil |
+|---|---|
+| AUT-007 | Setelah hidrasi, input kosong dan username berisi spasi menampilkan validasi tanpa `POST /api/portal/login`. Kontrol Show password dapat diaktifkan dengan keyboard. Diuji pada 390×844, 768×1024, 1280×800, 1440×900, dan 1920×1080 CSS px. |
+| AUT-001 | Bootstrap CSRF menghasilkan `204`. Sesi sintetis kedaluwarsa diuji melalui proxy loopback khusus pengujian yang memilih jalur validasi token Laravel. Submit menghasilkan `419` dan pesan sesi habis. Percobaan berikutnya mengambil CSRF baru (`204`), login sukses (`200`), dan membuka Home. |
+| AUT-002 | Pada profil lokal, sandi sintetis salah menghasilkan `401` dan pesan koreksi. Kredensial lokal sintetis yang valid menghasilkan `200` dan Home. **Temuan P0.** Submit saat form server sudah tampil dan handler React belum aktif menghasilkan navigasi `GET /login?username=[redacted]&password=[redacted]`. Form HTML yang dikirim server tidak menetapkan metode. Perbaikan dan hasil uji ulang tercatat di bawah. [Form login](../../frontend/src/components/Login/Form/Form.tsx) |
+
+**Uji ulang P0 (frontend `bd95db5fe7f376371f06044d930151b546eed122`).** Form HTML menggunakan `POST` dan kedua tombol submit dinonaktifkan sampai hidrasi. Dengan JavaScript dinonaktifkan pada 390×844 dan 1440×900 CSS px, kedua kolom dapat diisi dengan data sintetis dan Enter tidak mengirim permintaan maupun menambahkan kredensial ke URL. Setelah hidrasi, sandi salah pada 390×844 menghasilkan `401` dan sandi valid pada 1440×900 menghasilkan `200` lalu membuka Home. Keduanya mengirim kredensial melalui body `POST /api/portal/login`.
+
+Lihat [hasil layout, keyboard, dan indikator submit](01-foundation.md#qa-tahap-01-urutan-1--20-desember-2026).

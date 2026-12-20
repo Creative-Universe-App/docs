@@ -52,4 +52,13 @@ Selesaikan kolom yang masih terbuka, lalu buktikan hasil berikut. Catat hasil ak
 
 [Daftar sumber teknis dan profil](README.md#bukti)
 
-Belum ada penerimaan QA per ID yang dicatat pada snapshot ini. Tambahkan tanggal, ID, revisi, lingkungan, peran, perangkat, tindakan, hasil aktual, bukti aman dan pemeriksa saat uji dilakukan.
+### QA tahap 01, urutan 1 · 20 Desember 2026
+
+Chrome DevTools MCP pada Chromium headless. Frontend `c668c82`, backend `5843bef`, Portal development lokal dengan SQLite terisolasi. Peran awal pengunjung tanpa sesi, dengan data sintetis. Pemeriksa pelaksana Codex. Penerimaan pemilik masih terbuka.
+
+| ID | Skenario dan hasil |
+|---|---|
+| FND-006 | Lulus untuk `/login`. Pada Slow 3G, indikator tampil dan tombol nonaktif pada pemeriksaan pertama setelah submit. Klik ganda menghasilkan satu `POST /api/portal/login` per percobaan. Diuji pada 390×844, 768×1024, 1280×800, 1440×900, dan 1920×1080 CSS px. |
+| FND-013 | Keyboard di kelima ukuran mengikuti Username → Password → Show password → Sign in. Enter memicu validasi. Form tetap muat dan hanya satu tombol submit tampil pada kedua sisi breakpoint 640, 768, 1024, 1280, dan 1536 px. Audit pembaca layar dan cakupan lintas halaman masih terbuka. |
+
+Lihat hasil validasi input dan temuan P0 submit sebelum hidrasi di [Login dan sesi](02-authentication.md#qa-tahap-01-urutan-1--20-desember-2026).
