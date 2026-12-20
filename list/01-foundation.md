@@ -76,3 +76,5 @@ Frontend `bd95db5` dan backend `5843bef`, development lokal dengan SQLite sement
 | FND-006, FND-008 | Uji indikator submit tercatat pada [urutan 1](#qa-tahap-01-urutan-1--20-desember-2026). Isolasi cache lintas akun mengikuti urutan 4. |
 
 Pemeriksa pelaksana Codex. Penerimaan pemilik masih terbuka.
+
+**Uji ulang FND-007 (frontend `17a5d52`, backend `5843bef`).** Uji Chrome DevTools dengan akun sintetis lokal mencatat tepat satu GET `200` untuk masing-masing Devices, History, dan Preferences pada pembukaan pertama Settings di 390×844 dengan koneksi normal serta 1440×900 dengan Slow 3G. Back/Forward pada mobile dan perpindahan ke panel Security serta Preferences pada desktop tidak menambah request tersebut. Lint, pemeriksaan TypeScript dan build produksi frontend lulus.
