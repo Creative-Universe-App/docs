@@ -30,7 +30,7 @@ Ringkasan ini dihitung dari [checklist modul](README.md#daftar-modul). Catat has
 
 Gerbang rilis dinilai terpisah melalui bukti penerimaan. Playground, API fixture, alat development dan administrasi staging tidak masuk penyebut. Usulan P2 tetap terlihat sampai pemilik menetapkan batas versi. Dokumentasi menunjukkan keterlacakan dan tidak menambah nilai implementasi.
 
-**QA** — Pemilik pernah mencoba sebagian halaman. Belum ada catatan per ID yang memuat skenario, versi dan hasil penerimaan lengkap pada audit ini. Nol berarti belum dicatat dengan standar tersebut. Tes otomatis dan laporan eksperimen memiliki ruang lingkup sendiri.
+**QA** — [Fondasi](01-foundation.md#sumber-dan-bukti) dan [Autentikasi](02-authentication.md#sumber-dan-bukti) sudah memiliki hasil uji per ID dan uji ulang perbaikan. Kolom QA hanya menghitung ID yang telah diterima pemilik. Nilai nol masih sesuai selama penerimaan belum tercatat. Lihat [posisi saat ini](ROADMAP.md#posisi-saat-ini) untuk melanjutkan QA.
 
 ## Pemeliharaan
 
