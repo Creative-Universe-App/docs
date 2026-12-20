@@ -6,7 +6,7 @@
 
 **Ketergantungan** — B1–B7, KD-01–11, Master Plan fase 07–08. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Catatan modul** — Penerimaan rilis memerlukan bukti pada pasangan revisi kandidat. Operasi staging dan artefak backend tercatat di [indeks](README.md#profil-backend-dan-alat-pengembangan).
+**Catatan modul** — Ikuti [jalur staging dan produksi](../ARCHITECTURE_BASELINE.md#jalur-staging-dan-produksi). Penerimaan rilis memerlukan bukti pada pasangan revisi kandidat. Operasi staging dan artefak backend tercatat di [indeks](README.md#profil-backend-dan-alat-pengembangan).
 
 ## Checklist
 
@@ -35,16 +35,16 @@ Catat hasil aktual dan bukti per ID di bagian akhir.
 - **REL-001** — Pastikan entry point resmi, cookie, CSRF, batas origin dan middleware rilis.
 - **REL-002** — Uji build kandidat tanpa handler development, gambar dan rute dinamis.
 - **REL-003** — Deep link, refresh, aset, 404, API dan file privat terpisah.
-- **REL-004** — Uji instalasi bersih, upgrade, indeks, constraint dan transaksi serentak.
+- **REL-004** — Pastikan database staging dan produksi terpisah. Pada salinan uji, periksa instalasi bersih, upgrade, indeks, constraint dan transaksi serentak.
 - **REL-005** — Verifikasi PHP, ekstensi, cache, lockfile dan advisory kandidat.
-- **REL-006** — Pin dua revisi, vendor dan static export, periksa manifest serta isi artefak.
-- **REL-007** — Buktikan revisi terpasang, HTTPS, document root dan isolasi konfigurasi privat.
+- **REL-006** — Kunci dua SHA di GitHub Actions, verifikasi manifest dan checksum Laravel beserta vendor dan ekspor statis. Publikasikan paket yang disetujui ke `production` tanpa build ulang.
+- **REL-007** — Bedakan bukti cron `backend-release` dari uji paket gabungan. Periksa revisi, HTTPS, root publik, isolasi sesi dan konfigurasi privat serta akses `/stage`.
 - **REL-008** — Latih pemulihan aplikasi, database serta berkas secara konsisten.
 - **REL-009** — Petakan ID, duplikat, akses, retensi dan rekonsiliasi bila impor dipilih.
 - **REL-010** — Uji batas upload efektif, kuota, akses ulang dan pembersihan file gagal.
 - **REL-011** — Tentukan kebutuhan host, retry dan pemantauan kegagalan.
 - **REL-012** — Pisahkan health HTTP, koneksi database, error dan latensi end-to-end.
-- **REL-013** — Lampirkan bukti UAT untuk setiap tata letak yang didukung, termasuk ukuran viewport, kasus akses ditolak dan persetujuan pemilik.
+- **REL-013** — Lampirkan bukti UAT kandidat gabungan terisolasi untuk setiap tata letak yang didukung, termasuk ukuran viewport, kasus akses ditolak dan persetujuan pemilik.
 - **REL-014** — Daftar pengecualian, penanggung jawab rilis dan bukti restore tersedia.
 - **REL-015** — Pertahankan keterlacakan sumber, arsip setelah persetujuan fase 08.
 

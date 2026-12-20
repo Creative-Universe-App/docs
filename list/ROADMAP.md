@@ -7,6 +7,7 @@
 - Nomor langkah menunjukkan urutan kerja produk. Delapan fase resmi mengikuti [Master Plan](../MASTER_PLAN.md#fase-pengembangan). KD-02 menentukan pilot, penerima UAT dan pengecualian. Tentukan jadwal setelah cakupan dan kapasitas diketahui.
 - Buka checklist modul untuk kriteria per ID. Bandingkan UI, API, integrasi dan izin staging pada revisi aktif. Kerjakan lapisan yang kurang sesuai prioritas P0 → P1 → P2. Setiap ID memiliki satu langkah utama. Tanda — di kolom ID berarti uji ulang atau pemeriksaan gabungan.
 - Kolom prasyarat menunjukkan kebutuhan spesifik. Periksa keputusan KD bersama pemiliknya sebelum mengaktifkan perilaku terkait. Jika tertahan, catat alasan, pemilik dan syarat pembukaan di [Hambatan](OPEN-ISSUES.md). Lanjutkan pekerjaan independen, termasuk Retail dan Form ketika izinnya siap.
+- **Tahap 01–12** mengikuti [jalur staging dan produksi](../ARCHITECTURE_BASELINE.md#jalur-staging-dan-produksi). Periksa kompatibilitas ekspor statis saat menambah fitur. Pastikan rute dinamis, gambar dan akses data dapat berjalan tanpa server Next.js. Gunakan API Laravel saat runtime dan batasi gateway Next.js untuk development.
 - Untuk rute dijeda, periksa kontrak dan role, izinkan hanya operasi staging yang diperlukan, uji akses sah dan penolakan, lalu aktifkan halaman serta navigasinya sesuai cakupan. Uji kembali tautan langsung. Nomor tahap tidak otomatis membuka akses.
 - **Terjadwal** berarti belum ada hasil langkah yang dicatat di sini. **Parsial** berarti masih ada skenario terbuka. **Uji ulang lulus** terbatas pada kasus dan lingkungan yang disebut. Gunakan **Tertahan** untuk hambatan terkonfirmasi dan **Diterima** setelah persetujuan pemilik. Tautkan bukti ke modul, lalu perbarui status pada baris terkait.
 - Sebelum menutup tiap tahap, cocokkan hasil dengan [catatan QA](#catatan-qa-per-id), uji ulang kegagalan dan minta penerimaan untuk cakupan terpilih. Simpan pengecualian dan tindak lanjut lintas tahap secara eksplisit. Hitungan QA di Progres mengikuti checklist modul.
@@ -19,7 +20,7 @@
 
 [09 Form](#tahap-09) · [10 Crea AI](#tahap-10) · [11 Support](#tahap-11) · [12 Integrasi lintas modul](#tahap-12)
 
-[13 Performa dan keamanan](#tahap-13) · [14 Database dan pemulihan](#tahap-14) · [15 Artefak dan staging cPanel](#tahap-15) · [16 Persiapan produksi dan keputusan rilis](#tahap-16)
+[13 Performa dan keamanan](#tahap-13) · [14 Database dan pemulihan](#tahap-14) · [15 Paket produksi dan deployment cPanel](#tahap-15) · [16 Persiapan produksi dan keputusan rilis](#tahap-16)
 
 
 ## Tahap 01
@@ -220,7 +221,7 @@ Gunakan cakupan pilot KD-02 dan bukti tahap 01–11. Untuk langkah lintas modul,
 
 **Performa dan keamanan** · [Fondasi](01-foundation.md) · [Autentikasi](02-authentication.md) · [Rilis](18-production.md)
 
-Bandingkan dengan 01.13 pada perangkat, profil jaringan dan data yang sebanding. Ulangi pengukuran pada artefak tahap 15 sebelum keputusan rilis.
+Ukur hasil ekspor statis yang dilayani bersama Laravel tanpa server Next.js. Bandingkan dengan 01.13 pada perangkat, profil jaringan dan data yang sebanding. Ulangi pengukuran pada artefak tahap 15 sebelum keputusan rilis.
 
 | Langkah | ID utama | Prasyarat | Kerja dan pengujian | Bukti yang dicari | Status dan bukti aktual |
 |---|---|---|---|---|---|
@@ -234,7 +235,7 @@ Bandingkan dengan 01.13 pada perangkat, profil jaringan dan data yang sebanding.
 
 **Database dan pemulihan** · [Rilis](18-production.md)
 
-Gunakan salinan uji terisolasi pada mesin dan versi database target. Jangan melakukan migrasi atau latihan pemulihan pada data produksi aktif.
+Pisahkan database dan kredensial staging dari produksi. Verifikasi koneksi efektif sebelum migrasi. Gunakan salinan uji terisolasi pada mesin dan versi database target. Jangan melakukan migrasi atau latihan pemulihan pada data produksi aktif.
 
 | Langkah | ID utama | Prasyarat | Kerja dan pengujian | Bukti yang dicari | Status dan bukti aktual |
 |---|---|---|---|---|---|
@@ -245,17 +246,17 @@ Gunakan salinan uji terisolasi pada mesin dan versi database target. Jangan mela
 
 ## Tahap 15
 
-**Artefak dan staging cPanel** · [Rilis](18-production.md)
+**Paket produksi dan deployment cPanel** · [Rilis](18-production.md)
 
-Gunakan pasangan revisi frontend dan backend yang dapat direproduksi. Konfirmasi KD-07 dan KD-09. Pertahankan .env privat server di luar artefak.
+Pertahankan jalur staging `backend-release` untuk Laravel dan Next.js development di Cloud. Siapkan paket produksi terpisah dari pasangan revisi frontend dan backend yang dapat direproduksi. Konfirmasi KD-07 dan KD-09. Pertahankan .env privat server di luar artefak.
 
 | Langkah | ID utama | Prasyarat | Kerja dan pengujian | Bukti yang dicari | Status dan bukti aktual |
 |---|---|---|---|---|---|
 | 15.01 | REL-001 | 13.03, KD-06 | Validasi profil Laravel, entry point resmi, middleware, cookie, CSRF dan origin untuk URL tujuan. | Login resmi dan logout bekerja. Debug, seeder, endpoint pemeliharaan development dan gateway khusus Next tidak tersedia di profil rilis. | Terjadwal |
 | 15.02 | REL-002 | 15.01 | Ekspor statis Next tanpa handler development. Inventarisasi rute dinamis, gambar dan pemanggilan API. | Artefak dapat dijalankan tanpa server Next. Catat setiap rute atau fitur yang gagal diekspor. | Terjadwal |
-| 15.03 | REL-003 | 15.02 | Susun routing aset, halaman, API dan file privat di bawah public Laravel. Uji deep link, refresh, path dasar dan 404. | Respons sesuai jenis dan status. API tidak mendapat fallback HTML, direktori privat tidak disajikan. | Terjadwal |
-| 15.04 | REL-006 | 15.03 | Periksa GitHub Actions, kunci dua SHA, sertakan vendor dan ekspor statis. Buat manifest dan cocokkan isi paket. | Build dapat diulang dan dilacak ke dua sumber. Workflow backend saja belum membuktikan paket terpadu. | Terjadwal |
-| 15.05 | REL-007 | 15.04, 14.04 | Verifikasi revisi di repo release dan host setelah cron. Periksa HTTPS, document root, symlink stage, izin tulis dan konfigurasi privat. | Catat waktu publikasi dan SHA aktual. Bandingkan revisi aset dan API, cek koneksi database terpisah dari /stage/up. | Terjadwal |
+| 15.03 | REL-003 | 15.02 | Atur routing halaman, aset dan API melalui `public/` Laravel. Simpan file privat di luar root publik. Uji deep link, refresh, path dasar dan 404. | Respons sesuai jenis dan status. API tidak mendapat fallback HTML, direktori privat tidak disajikan. | Terjadwal |
+| 15.04 | REL-006 | 15.03 | Kunci kedua SHA di GitHub Actions. Rakit Laravel dengan `vendor/`, periksa benturan path lalu salin isi `out/` ke `public/`. Simpan kandidat sebelum publikasi. | Manifest dan checksum mengikat paket ke dua SHA. Tidak ada rahasia, workflow atau dependensi server Next.js. | Terjadwal |
+| 15.05 | REL-007 | 15.04, 14.04 | Cocokkan SHA staging setelah cron dengan `backend-release`. Secara terpisah, pasang kandidat di instalasi uji setara cPanel. Periksa HTTPS, root publik, izin tulis, cookie, CSRF dan database. | Catat SHA staging serta checksum kandidat secara terpisah. Buktikan login, API dan aset berjalan tanpa mengganggu `/stage`. Health HTTP saja tidak membuktikan koneksi database. | Terjadwal |
 | 15.06 | REL-011 | 15.05 | Uji scheduler, queue dan delivery yang diperlukan di host. Simulasikan job gagal lalu retry. | Jadwal dan eksekusi terbukti di log. Tidak ada pengiriman ganda. Catat mekanisme jika host tidak menyediakan worker. | Terjadwal |
 | 15.07 | REL-012 | 15.05 | Pisahkan health HTTP, koneksi database, error aplikasi dan latensi pengguna. Uji peringatan. | Ada bukti sinyal diterima penanggung jawab, log teredaksi dan prosedur respons insiden. | Terjadwal |
 
@@ -263,15 +264,17 @@ Gunakan pasangan revisi frontend dan backend yang dapat direproduksi. Konfirmasi
 
 **Persiapan produksi dan keputusan rilis** · [Rilis](18-production.md)
 
-Kunci kandidat staging dan daftar skenario pilot. Tahap ini berakhir pada rekomendasi serta keputusan pemilik. Deployment produksi memerlukan instruksi terpisah.
+Kunci checksum kandidat gabungan dari 15.04 dan daftar skenario pilot. Tahap ini berakhir pada rekomendasi serta keputusan pemilik. Deployment produksi memerlukan instruksi terpisah.
 
 | Langkah | ID utama | Prasyarat | Kerja dan pengujian | Bukti yang dicari | Status dan bukti aktual |
 |---|---|---|---|---|---|
-| 16.01 | — | 14–15 | Latih urutan backup, pemasangan, migrasi, verifikasi dan rollback di staging dengan artefak kandidat. | Runbook mencatat pelaksana, waktu, pemicu rollback, cara memulihkan data dan hasil pemeriksaan sesudahnya. | Terjadwal |
+| 16.01 | — | 14–15 | Latih urutan backup, pemasangan, migrasi, verifikasi dan rollback di instalasi kandidat terisolasi tanpa menyentuh staging atau produksi aktif. | Runbook mencatat pelaksana, waktu, pemicu rollback, cara memulihkan data dan hasil pemeriksaan sesudahnya. | Terjadwal |
 | 16.02 | — | 16.01 | Ulangi smoke test login, sesi, navigasi, satu pekerjaan penuh, file, notifikasi dan Support sesuai pilot. Ulangi tahap 13 pada kandidat. | Lampirkan matriks viewport dan peran, selisih performa serta hasil regresi. Bila SHA berubah, periksa ulang dampaknya. | Terjadwal |
-| 16.03 | REL-013 | 16.02, KD-01–02 | Jalankan UAT bersama penerima tiap proses termasuk kasus akses ditolak. Tinjau temuan, perbaiki dan uji ulang. | Setiap alur pilot memiliki revisi, bukti, hasil, reviewer dan keputusan penerimaan atau penolakan. | Terjadwal |
-| 16.04 | REL-014 | 16.03 | Tinjau B1–B7, keputusan relevan, risiko terbuka, bukti restore, monitoring, penanggung jawab dan jalur eskalasi. | Project Owner mencatat go/no-go untuk kandidat tertentu. Jika tertahan, catat syarat, pemilik dan langkah yang harus diulang. | Terjadwal |
+| 16.03 | REL-013 | 16.02, KD-01–02 | Jalankan UAT pada paket gabungan terisolasi bersama penerima tiap proses termasuk kasus akses ditolak. Tinjau temuan, perbaiki dan uji ulang. | Setiap alur pilot memiliki revisi, bukti, hasil, reviewer dan keputusan penerimaan atau penolakan. | Terjadwal |
+| 16.04 | REL-014 | 16.03 | Tinjau B1–B7, keputusan relevan, risiko terbuka, bukti restore, monitoring, penanggung jawab dan jalur eskalasi. | Project Owner mencatat go/no-go untuk checksum tertentu. Jika tertahan, catat syarat, pemilik dan langkah yang harus diulang. | Terjadwal |
 | 16.05 | REL-015 | Persetujuan fase 08 Master Plan | Siapkan daftar asal sumber legacy dan validasi keterlacakan. Pisahkan tindakan pengarsipan dari persiapan rilis. | Simpan bukti validasi dan izin resmi sebelum pengarsipan. Jangan mengubah legacy dalam tahap persiapan. | Terjadwal |
+
+**Setelah go dan instruksi deployment**, GitHub Actions menerbitkan paket yang telah diuji ke `production` tanpa build ulang. cPanel mengambil revisi tersebut. Cocokkan SHA repo hasil build dan checksum paket di host, lalu verifikasi halaman, API, sesi dan database produksi serta akses staging. Gunakan prosedur rollback yang diuji di 16.01 jika kriteria kegagalan terpenuhi.
 
 ## Catatan QA per ID
 

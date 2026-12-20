@@ -80,9 +80,11 @@ Project Owner dan pemilik data per domain menentukan clean start, arsip atau imp
 
 **Terbuka · P0 untuk staging/rilis · B4–B5 · OD-07 dan bagian recovery OD-08**
 
-Penanggung jawab rilis, pemilik host dan backend menentukan akun staging, operator, runtime web/CLI, engine/patch MySQL, root publik, origin/cookie, lokasi runner/pipeline **di luar `production`**, transfer dan aktivasi, serta RPO/RTO dan retensi backup. Tentukan kemampuan worker/scheduler dan layanan pihak ketiga yang dibutuhkan bersama KD-10. [Persyaratan host](feasibility/CPANEL_COMPATIBILITY.md#mandatory-hosting-requirements-dan-checklist-verifikasi) · [Gerbang backend](feasibility/BACKEND_PRODUCTION_READINESS.md#p0--gerbang-rilis)
+[Jalur staging dan produksi](ARCHITECTURE_BASELINE.md#jalur-staging-dan-produksi) di cPanel sudah ditetapkan. Staging tetap menggunakan `backend-release`. Paket gabungan untuk produksi diterbitkan ke `production` setelah disetujui.
 
-**Dampak dan penyelesaian.** Staging dan produksi menunggu target yang disetujui dan bukti B4–B5. Bukti meliputi migrasi bersih/upgrade dan operasi domain di engine target, cache dan audit lockfile kandidat, build berulang, batas tree/paket, smoke HTTPS, aktivasi dan restore artefak/data.
+Penanggung jawab rilis, pemilik host dan backend memverifikasi isolasi kedua deployment serta menentukan operator, runtime web/CLI, engine/patch MySQL, root publik, origin/cookie, lokasi runner/pipeline **di luar `production`**, transfer dan aktivasi, serta RPO/RTO dan retensi backup. Tentukan kemampuan worker/scheduler dan layanan pihak ketiga yang dibutuhkan bersama KD-10. [Persyaratan host](feasibility/CPANEL_COMPATIBILITY.md#mandatory-hosting-requirements-dan-checklist-verifikasi) · [Gerbang backend](feasibility/BACKEND_PRODUCTION_READINESS.md#p0--gerbang-rilis)
+
+**Dampak dan penyelesaian.** Kesiapan rilis masih menunggu bukti B4–B5. Keberhasilan staging backend saja belum membuktikan kesiapan paket gabungan. Bukti meliputi migrasi bersih/upgrade dan operasi domain di engine target, cache dan audit lockfile kandidat, build berulang, batas tree/paket, smoke HTTPS, aktivasi dan restore artefak/data.
 
 ### KD-10 — Kebijakan data, storage dan delivery
 

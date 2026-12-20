@@ -25,12 +25,12 @@ Fase di bawah melacak penerimaan proyek dan tata kelola. Urutan pekerjaan fitur 
 
 | Area | Keputusan |
 |---|---|
-| Repository permanen | `docs` adalah centralized knowledge base dan second brain untuk pengetahuan lintas repository. `frontend` memiliki aplikasi Next.js dan dokumentasi teknis frontend. `backend` memiliki aplikasi Laravel, API, serta dokumentasi teknis backend. `production` menangani perakitan artefak dan deployment. |
+| Repository permanen | `docs` adalah centralized knowledge base dan second brain untuk pengetahuan lintas repository. `frontend` memiliki aplikasi Next.js dan dokumentasi teknis frontend. `backend` memiliki aplikasi Laravel, API, serta dokumentasi teknis backend. cPanel mengambil hasil build dari `backend-release` untuk staging dan `production` untuk produksi. Lihat [jalur staging dan produksi](ARCHITECTURE_BASELINE.md#jalur-staging-dan-produksi). |
 | Pengetahuan dan dokumentasi | Pusatkan visi, keputusan, konteks lintas sistem, dan rujukan di `docs`. Simpan dokumentasi teknis dekat dengan kode yang dimilikinya dan tautkan dari pusat ketika relevan. Rawat dokumentasi sebagai living documentation. Definition of Done mewajibkan pemeriksaan dampak dokumentasi dan pembaruan rujukan atau dokumen yang terdampak. |
 | Kompleksitas dan portabilitas | Utamakan kemampuan native platform atau framework, pilih kompleksitas minimum, dan pertahankan portabilitas agent. Tempatkan skills pada tingkat repository yang memilikinya. Konfigurasi MCP harus dapat direproduksi pada lingkungan yang didukung. |
 | Pengembangan dan produksi | Kembangkan frontend dan backend secara terpisah. Satukan keduanya pada rilis production dengan Laravel sebagai struktur aplikasi dan hasil Next.js static export di `public/`. |
 | Batas repository production | `production` bersifat deployment-only. Dokumentasi, konfigurasi AI agent (termasuk skills dan MCP), serta GitHub Actions workflows berada di luar repository `production`. |
-| Rilis dan otomasi | Gunakan satu pipeline rilis terpadu di luar repository `production` untuk merakit dan merilis frontend serta backend dari revisi sumber yang dapat ditelusuri. Dahulukan otomasi deterministik untuk langkah yang dapat ditentukan dan diulang. |
+| Rilis dan otomasi | Gunakan satu pipeline GitHub Actions khusus produksi di luar repository `production` untuk merakit dan merilis frontend serta backend dari revisi sumber yang dapat ditelusuri. Dahulukan otomasi deterministik untuk langkah yang dapat ditentukan dan diulang. |
 | Legacy | Pertahankan sumber legacy sebagai referensi baca saja sampai hasil migrasi tervalidasi. Arsipkan setelah validasi dan persetujuan. |
 
 ## Fase 03 — Architecture & Feasibility
