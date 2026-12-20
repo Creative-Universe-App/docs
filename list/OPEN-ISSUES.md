@@ -6,7 +6,7 @@ Daftar ini memetakan dampak keputusan terhadap pekerjaan. Status resmi dan pembe
 
 ## Hambatan menurut tahap
 
-Ikuti [langkah berikutnya](ROADMAP.md#langkah-berikutnya). Gunakan tabel ini saat alur terkait diperiksa. Catat kegagalan baru beserta ID dan langkah reproduksi.
+Gunakan tabel ini saat alur terkait diperiksa. Catat kegagalan baru beserta ID dan langkah reproduksi.
 
 | Tahap dan dampak | Temuan pada revisi audit | Tindakan dan bukti penutupan |
 |---|---|---|

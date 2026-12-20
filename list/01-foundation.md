@@ -6,7 +6,7 @@
 
 **Ketergantungan** — KD-07, B2. Lihat [keputusan terbuka](../OPEN_DECISIONS.md).
 
-**Catatan modul** — Gunakan skenario awal di [Roadmap](ROADMAP.md#qa-dari-awal). Rekam permintaan berulang dan pergeseran konten sebelum mengoptimalkan.
+**Catatan modul** — Gunakan skenario awal di [Roadmap](ROADMAP.md#tahap-01). Rekam permintaan berulang dan pergeseran konten sebelum mengoptimalkan.
 
 ## Checklist
 

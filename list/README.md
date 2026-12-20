@@ -2,7 +2,7 @@
 
 [Urutan kerja](ROADMAP.md) · [Progres per modul](PROGRESS.md) · [Hambatan dan keputusan](OPEN-ISSUES.md) · [Knowledge Base](../README.md)
 
-**Lanjutkan dari [posisi saat ini](ROADMAP.md#posisi-saat-ini).** Urutan dan dependensi pekerjaan mengikuti [Roadmap](ROADMAP.md#navigasi-tahap). Gunakan [peta rujukan](../GOVERNANCE.md#rujukan-kerja) untuk memilih pedoman yang berlaku.
+Baca [cara menjalankan roadmap](ROADMAP.md#cara-menjalankan-roadmap). Urutan dan dependensi pekerjaan mengikuti [Roadmap](ROADMAP.md#navigasi-tahap). Gunakan [peta rujukan](../GOVERNANCE.md#rujukan-kerja) untuk memilih pedoman yang berlaku.
 
 Inventaris ini memuat **314 kemampuan produk dan fondasi** serta **15 pemeriksaan rilis**. Urutan dan kriteria merupakan usulan kerja. Master Plan dan keputusan pemilik tetap menjadi acuan persetujuan. Setiap kemampuan memiliki satu ID utama. Controller, tombol dan endpoint pendukung tidak dihitung sebagai fitur terpisah bila melayani tindakan yang sama.
 

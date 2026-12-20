@@ -2,27 +2,13 @@
 
 [Checklist](README.md) · [Progres](PROGRESS.md) · [Hambatan](OPEN-ISSUES.md) · [Keputusan KD](../OPEN_DECISIONS.md) · [Gerbang B1–B7](../ARCHITECTURE_BASELINE.md#5-blocker-development-integrasi-dan-produksi)
 
-## Posisi saat ini
-
-**Tahap 01 sedang berjalan.** Bukti terakhir adalah uji ulang Settings pada commit docs `77e3cd2`. Lima langkah awal memiliki bukti terbatas. Penerimaan pemilik masih terbuka.
-
-### Langkah berikutnya
-
-**01.06 — Siklus sesi.** Pakai akun uji completed di frontend yang terhubung ke Laravel staging cPanel. Catat revisi terpasang dan profil data. Periksa reload, kedaluwarsa, logout, Back lalu reload lagi. Simpan hasil per skenario di [Autentikasi](02-authentication.md#sumber-dan-bukti). Bila kedaluwarsa belum dapat direproduksi, catat kendalanya dan lanjutkan kasus independen. Berikutnya uji isolasi akun di 01.07.
-
-## QA dari awal
-
-Urutan lama 1 mencakup 01.01–01.02, urutan 2 menjadi 01.03, urutan 3 menjadi 01.04–01.05. Lanjutkan dari urutan lama 4 tanpa menghapus riwayat. Bukti awal memakai Laravel lokal dengan SQLite sementara dan backend `5843bef`. Verifikasi ulang di staging dan pada kandidat produksi sesuai dampak perubahan.
-
-Sampel login 390, 768, 1280, 1440 dan 1920 px belum mencakup **lg**. Lebar 1280 dan 1440 sama-sama xl. Lengkapi juga navigasi, aksesibilitas dan batas breakpoint pada 01.11–01.12.
-
-### Cara menjalankan roadmap
+## Cara menjalankan roadmap
 
 - Nomor langkah menunjukkan urutan kerja produk. Delapan fase resmi mengikuti [Master Plan](../MASTER_PLAN.md#fase-pengembangan). KD-02 menentukan pilot, penerima UAT dan pengecualian. Tentukan jadwal setelah cakupan dan kapasitas diketahui.
 - Buka checklist modul untuk kriteria per ID. Bandingkan UI, API, integrasi dan izin staging pada revisi aktif. Kerjakan lapisan yang kurang sesuai prioritas P0 → P1 → P2. Setiap ID memiliki satu langkah utama. Tanda — di kolom ID berarti uji ulang atau pemeriksaan gabungan.
 - Kolom prasyarat menunjukkan kebutuhan spesifik. Periksa keputusan KD bersama pemiliknya sebelum mengaktifkan perilaku terkait. Jika tertahan, catat alasan, pemilik dan syarat pembukaan di [Hambatan](OPEN-ISSUES.md). Lanjutkan pekerjaan independen, termasuk Retail dan Form ketika izinnya siap.
 - Untuk rute dijeda, periksa kontrak dan role, izinkan hanya operasi staging yang diperlukan, uji akses sah dan penolakan, lalu aktifkan halaman serta navigasinya sesuai cakupan. Uji kembali tautan langsung. Nomor tahap tidak otomatis membuka akses.
-- **Terjadwal** berarti belum ada hasil langkah yang dicatat di sini. **Parsial** berarti masih ada skenario terbuka. **Uji ulang lulus** terbatas pada kasus dan lingkungan yang disebut. Gunakan **Tertahan** untuk hambatan terkonfirmasi dan **Diterima** setelah persetujuan pemilik. Tautkan bukti ke modul, lalu perbarui posisi dan langkah berikutnya.
+- **Terjadwal** berarti belum ada hasil langkah yang dicatat di sini. **Parsial** berarti masih ada skenario terbuka. **Uji ulang lulus** terbatas pada kasus dan lingkungan yang disebut. Gunakan **Tertahan** untuk hambatan terkonfirmasi dan **Diterima** setelah persetujuan pemilik. Tautkan bukti ke modul, lalu perbarui status pada baris terkait.
 - Sebelum menutup tiap tahap, cocokkan hasil dengan [catatan QA](#catatan-qa-per-id), uji ulang kegagalan dan minta penerimaan untuk cakupan terpilih. Simpan pengecualian dan tindak lanjut lintas tahap secara eksplisit. Hitungan QA di Progres mengikuti checklist modul.
 
 ## Navigasi tahap
