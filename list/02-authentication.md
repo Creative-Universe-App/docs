@@ -74,3 +74,15 @@ Chrome DevTools MCP pada Chromium headless. Frontend `c668c82`, backend `5843bef
 **Uji ulang P0 (frontend `bd95db5fe7f376371f06044d930151b546eed122`).** Form HTML menggunakan `POST` dan kedua tombol submit dinonaktifkan sampai hidrasi. Dengan JavaScript dinonaktifkan pada 390×844 dan 1440×900 CSS px, kedua kolom dapat diisi dengan data sintetis dan Enter tidak mengirim permintaan maupun menambahkan kredensial ke URL. Setelah hidrasi, sandi salah pada 390×844 menghasilkan `401` dan sandi valid pada 1440×900 menghasilkan `200` lalu membuka Home. Keduanya mengirim kredensial melalui body `POST /api/portal/login`.
 
 Lihat [hasil layout, keyboard, dan indikator submit](01-foundation.md#qa-tahap-01-urutan-1--20-desember-2026).
+
+### QA tahap 01, urutan 2 · 20 Desember 2026
+
+Frontend `bd95db5` dan backend `5843bef`, Next.js dan Laravel pada loopback dengan SQLite sementara. Chromium headless 1440×900 CSS px memakai konteks browser terpisah per akun. Pengujian Doran memakai adapter HTTP terkonfigurasi dan akun uji yang diberikan pemilik. Pemeriksa pelaksana Codex.
+
+| ID | Skenario dan hasil |
+|---|---|
+| AUT-002, AUT-004–006 | Sandi salah pada akun lokal sintetis menghasilkan `401`. Sandi benar menghasilkan `200` dengan status `completed`, sesi `200`, logout `204`, dan navigasi browser ke `/`. |
+| AUT-003–006 | Sandi salah pada akun uji Doran menghasilkan `401 doran_rejected`. Sandi benar menghasilkan `200` dengan status `onboarding_required`, sesi `200`, logout `204`, dan navigasi browser ke `/onboarding`. Percobaan browser pertama terkena batas laju `429` setelah rangkaian uji API. Uji ulang setelah jeda berhasil. |
+| AUT-006 | Navigasi browser untuk status `pending` masih terbuka. Tes backend onboarding mencakup status menunggu dengan data sintetis. Form onboarding akun Doran tidak dikirim. |
+
+Tes backend terarah `DevelopmentPortalLoginTest|OnboardingTest` selesai dengan 299 asersi, 21 peringatan, dan tanpa asersi gagal setelah konfigurasi kunci aplikasi lokal. Bukti Doran ini berlaku untuk profil development yang diuji. Penerimaan integrasi resmi mengikuti [KD-06](../OPEN_DECISIONS.md#kd-06--kontrak-identitas-doran).
