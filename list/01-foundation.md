@@ -62,3 +62,17 @@ Chrome DevTools MCP pada Chromium headless. Frontend `c668c82`, backend `5843bef
 | FND-013 | Keyboard di kelima ukuran mengikuti Username → Password → Show password → Sign in. Enter memicu validasi. Form tetap muat dan hanya satu tombol submit tampil pada kedua sisi breakpoint 640, 768, 1024, 1280, dan 1536 px. Audit pembaca layar dan cakupan lintas halaman masih terbuka. |
 
 Lihat hasil validasi input dan temuan P0 submit sebelum hidrasi di [Login dan sesi](02-authentication.md#qa-tahap-01-urutan-1--20-desember-2026).
+
+### QA tahap 01, urutan 3 · 20 Desember 2026
+
+Frontend `bd95db5` dan backend `5843bef`, development lokal dengan SQLite sementara dan satu akun admin sintetis (`root`). Chromium headless melalui Chrome DevTools MCP. Alur Home → My profile → Settings → Home diuji di 390×844, 768×1024, 1280×800, 1440×900, dan 1920×1080 CSS px pada koneksi normal dan Slow 3G.
+
+| ID | Skenario dan hasil |
+|---|---|
+| FND-001–002 | Kesepuluh putaran tetap pada dokumen yang sama. Pada sampel tiap halaman, navbar tetap setinggi 56 px dan tidak ada overflow horizontal. Posisi logo mengikuti ruang tombol navigasi di Settings lalu kembali saat keluar. Logo membawa pengguna ke Home. Pada pemeriksaan awal setelah login, konten Home sempat terlihat sebelum navbar tersedia. Durasi dan keterulangan belum diukur. |
+| FND-003–004 | Menu Account tampil sebagai drawer pada 390 px dan popover pada 1440 px. Escape menutup keduanya dan mengembalikan fokus ke tombol Account. Back dari Settings kembali ke Account di kedua ukuran dan kondisi jaringan. Drawer navigasi Settings dapat dibuka di mobile. Escape mengembalikan fokus ke hamburger. Panel desktop dapat diciutkan dan dibuka kembali. |
+| FND-005 | Profil yang sudah dimuat tetap tampil ketika berpindah rute. Tidak ada skeleton profil pada sampel navigasi dengan cache terisi. Pada pembukaan langsung Account di 1440×900 dengan Slow 3G, skeleton tampil sebelum request profil selesai, dengan logo tersedia dan tinggi navbar tetap 56 px. |
+| FND-007 | Setelah sesi dan profil dimuat di Home, perpindahan rute tidak menambah `GET /api/portal/session` atau `GET /api/portal/account`. Log Laravel merekam dua request masing-masing ke devices, history, dan preferences pada pembukaan Settings pertama dalam mode development. Dampak pada build produksi belum diverifikasi. |
+| FND-006, FND-008 | Uji indikator submit tercatat pada [urutan 1](#qa-tahap-01-urutan-1--20-desember-2026). Isolasi cache lintas akun mengikuti urutan 4. |
+
+Pemeriksa pelaksana Codex. Penerimaan pemilik masih terbuka.
