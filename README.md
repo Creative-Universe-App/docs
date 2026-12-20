@@ -4,6 +4,10 @@ Mulai dari catatan alur untuk kebutuhan, izin, state, edge case, dan acceptance 
 
 Untuk mengerjakan perubahan, mulai dari instruksi agent pada root repo pemilik. Gunakan workflow bersama untuk Definition of Done, dokumentasi, keputusan dan koordinasi. [Instruksi repo docs](AGENTS.md) · [Governance & Living Documentation](GOVERNANCE.md)
 
+## Tracking pengembangan
+
+[Checklist fitur](list/README.md) · [Urutan kerja](list/ROADMAP.md) · [Progres per modul](list/PROGRESS.md) · [Hambatan integrasi](list/OPEN-ISSUES.md)
+
 ## Alur produk
 
 | Pertanyaan | Catatan |
