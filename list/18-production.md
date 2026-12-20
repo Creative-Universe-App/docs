@@ -44,7 +44,7 @@ Catat hasil aktual dan bukti per ID di bagian akhir.
 - **REL-010** — Uji batas upload efektif, kuota, akses ulang dan pembersihan file gagal.
 - **REL-011** — Tentukan kebutuhan host, retry dan pemantauan kegagalan.
 - **REL-012** — Pisahkan health HTTP, koneksi database, error dan latensi end-to-end.
-- **REL-013** — Lampirkan bukti mobile, desktop, kasus ditolak dan persetujuan pemilik.
+- **REL-013** — Lampirkan bukti UAT untuk setiap tata letak yang didukung, termasuk ukuran viewport, kasus akses ditolak dan persetujuan pemilik.
 - **REL-014** — Daftar pengecualian, penanggung jawab rilis dan bukti restore tersedia.
 - **REL-015** — Pertahankan keterlacakan sumber, arsip setelah persetujuan fase 08.
 

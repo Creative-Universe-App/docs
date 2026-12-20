@@ -28,7 +28,7 @@
 | MSG-014 | P1 | Pencarian inbox | ✅ | ✅ | ✅ | ✅ | ⬜ |
 | MSG-015 | P0 | Retry pengiriman | 🟡 | ✅ | ✅ | ✅ | ⬜ |
 | MSG-016 | P1 | Menu unread | ✅ | ✅ | ✅ | ✅ | ⬜ |
-| MSG-017 | P1 | Navigasi thread mobile | ✅ | ✅ | ➖ | ➖ | ⬜ |
+| MSG-017 | P1 | Navigasi thread responsif | ✅ | ✅ | ➖ | ➖ | ⬜ |
 | MSG-018 | P1 | Senyapkan percakapan | 🟡 | ⬜ | ✅ | ⬜ | ⬜ |
 | MSG-019 | P1 | Buka satu pesan | 🟡 | ⬜ | ✅ | ⬜ | ⬜ |
 | MSG-020 | P1 | Sinkronisasi pesan baru | 🟡 | ⬜ | ✅ | ⬜ | ⬜ |
@@ -63,7 +63,7 @@ Selesaikan kolom yang masih terbuka, lalu buktikan hasil berikut. Catat hasil ak
 - **MSG-014** — Cari nama dalam daftar termuat, kosongkan filter untuk kembali.
 - **MSG-015** — Gunakan ID kirim yang sama, satu pesan tersimpan saat koneksi putus.
 - **MSG-016** — Uji batas 15 percakapan dan tautan menuju thread.
-- **MSG-017** — Back, keyboard, fokus, scroll dan split view desktop.
+- **MSG-017** — Uji Back, keyboard, fokus dan posisi gulir. Pertahankan percakapan aktif saat tampilan beralih antara satu panel dan split view.
 - **MSG-018** — Tahan popup tanpa menghapus pesan.
 - **MSG-019** — Periksa ID pesan terhadap percakapan dan peserta.
 - **MSG-020** — Gunakan cursor setelah putus tanpa menggandakan item.

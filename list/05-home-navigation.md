@@ -33,14 +33,14 @@ Selesaikan kolom yang masih terbuka, lalu buktikan hasil berikut. Catat hasil ak
 
 - **HOM-001** — Pakai daftar modul dan izin terbaru dari server.
 - **HOM-002** — Uji seluruh pemetaan role sesi dan penolakan role tidak dikenal.
-- **HOM-003** — Cek nama panjang dan perbedaan mobile serta desktop.
+- **HOM-003** — Pastikan sapaan dengan nama panjang tetap terbaca saat lebar viewport berubah.
 - **HOM-004** — Bedakan terlihat, aktif dan diizinkan saat role berganti.
 - **HOM-005** — Buka form yang sesuai, hilangkan jalan buntu.
 - **HOM-006** — Urutan dan View all mengikuti sumber pengguna.
 - **HOM-007** — Tampilkan tindakan wajib dengan tujuan yang sah.
 - **HOM-008** — Tinjau dua URL detail yang dijeda, pilih URL kanonis.
 - **HOM-009** — Agenda milik pengguna mengikuti periode dan zona waktu.
-- **HOM-010** — Kartu desktop sesuai role tanpa beban media yang tidak perlu di mobile.
+- **HOM-010** — Tampilkan kartu sesuai role saat ruang mencukupi. Hindari memuat media saat kartu disembunyikan.
 - **HOM-011** — Aktifkan hanya tujuan yang dapat diakses.
 - **HOM-012** — Cek izin objek lagi setelah login dan hindari aksi otomatis.
 - **HOM-013** — Admin dan pimpinan menuju halaman yang benar.

@@ -10,9 +10,9 @@ Mulai ulang pemeriksaan dari tahap 01, termasuk fitur yang sudah pernah dicoba. 
 
 ### Tahap 01 — Fondasi, login dan sesi
 
-1. **Buka `/login` tanpa sesi aktif di mobile.** Periksa tata letak, fokus input, keyboard, tampilkan sandi dan validasi. Pada koneksi lambat, indikator harus muncul segera setelah submit valid dan klik kedua tidak boleh mengirim ulang. Gunakan FND-006, FND-013 dan AUT-001–002 serta AUT-007.
+1. **Buka `/login` tanpa sesi aktif.** Periksa tata letak, fokus input, keyboard, tampilkan sandi dan validasi. Pada koneksi lambat, indikator harus muncul segera setelah submit valid dan klik kedua tidak boleh mengirim ulang. Gunakan FND-006, FND-013 dan AUT-001–002 serta AUT-007.
 2. **Coba kedua jalur login.** Uji akun lokal dan Doran secara terpisah. Cek sandi salah, login berhasil dan tujuan sesuai status akun. Gunakan AUT-002–006. Untuk pemeriksaan navigasi, pilih akun yang sudah selesai onboarding.
-3. **Periksa fondasi setelah masuk.** Buka Home → Account → Settings → Home. Amati logo, navbar, drawer profil, hamburger, skeleton dan tombol Back. Ulangi saat jaringan lambat. Catat kedipan, pergeseran konten dan permintaan berulang pada FND-001–008.
+3. **Periksa fondasi setelah masuk.** Buka Home → Account → Settings → Home. Amati logo, navbar, menu profil dan kontrol navigasi sesuai tata letak, skeleton dan tombol Back. Ulangi saat jaringan lambat. Catat kedipan, pergeseran konten dan permintaan berulang pada FND-001–008.
 4. **Periksa batas sesi.** Reload, simulasikan koneksi terputus, uji sesi kedaluwarsa, lalu logout dan tekan Back. Masuk dengan akun lain dan pastikan profil sebelumnya tidak muncul. Gunakan AUT-004–005, AUT-010, FND-008 dan FND-012.
 5. **Catat temuan sebelum melanjutkan.** Tinjau sisa ID pada kedua checklist. Pisahkan kegagalan yang bisa diulang dari skenario yang tertahan oleh akun, izin atau keputusan. Prioritaskan perbaikan P0 dan uji ulang kasus yang gagal.
 
@@ -57,8 +57,12 @@ Retail dan Form dapat dikerjakan setelah izin yang relevan tersedia meski modul 
 
 ## Catatan QA per ID
 
-Utamakan perangkat mobile. Ulangi interaksi yang berubah di desktop, termasuk popover, keyboard dan split view. Untuk setiap perubahan data, cek nilai setelah reload dan dari akun tanpa hak. Sertakan kasus data kosong, error sementara, retry dan dua aksi bersamaan jika relevan. Simpan bukti teredaksi pada modul terkait.
+Uji setiap alur UI di seluruh rentang viewport yang didukung. Pilih ukuran yang mewakili setiap tata letak dan periksa kedua sisi breakpoint. Ubah ukuran jendela atau orientasi saat alur berlangsung. Pastikan konten tetap terbaca, tindakan tetap terjangkau dan input pengguna tidak hilang.
 
-| Tanggal dan ID | Revisi FE/BE dan lingkungan | Peran dan data awal | Perangkat dan aksi | Harapan dan hasil aktual | Bukti dan reviewer |
+Periksa interaksi sesuai tampilan yang muncul, termasuk drawer, popover, navigasi satu panel dan split view. Gunakan sentuhan, mouse dan keyboard sesuai dukungan perangkat. Catat lebar × tinggi viewport dalam piksel CSS bersama hasil uji.
+
+Untuk setiap perubahan data, cek nilai setelah reload dan dari akun tanpa hak. Sertakan kasus data kosong, error sementara, retry dan dua aksi bersamaan jika relevan. Simpan bukti teredaksi pada modul terkait.
+
+| Tanggal dan ID | Revisi FE/BE dan lingkungan | Peran dan data awal | Viewport, perangkat dan aksi | Harapan dan hasil aktual | Bukti dan reviewer |
 |---|---|---|---|---|---|
 | Belum diuji | — | — | — | — | — |

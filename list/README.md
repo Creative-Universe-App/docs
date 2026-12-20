@@ -6,11 +6,13 @@
 
 Inventaris ini memuat **314 kemampuan produk dan fondasi** serta **15 pemeriksaan rilis**. Urutan dan kriteria merupakan usulan kerja. Master Plan dan keputusan pemilik tetap menjadi acuan persetujuan. Setiap kemampuan memiliki satu ID utama. Controller, tombol dan endpoint pendukung tidak dihitung sebagai fitur terpisah bila melayani tindakan yang sama.
 
+**Cakupan QA** — Semua alur UI mencakup seluruh viewport yang didukung. Ikuti [panduan pengujian per ID](ROADMAP.md#catatan-qa-per-id).
+
 ## Daftar modul
 
 | Modul | ID | Langkah awal |
 |---|---:|---|
-| [Fondasi antarmuka](01-foundation.md) | 14 | Buka `/login` di mobile tanpa sesi aktif. Periksa tampilan awal, indikator loading dan respons tombol. |
+| [Fondasi antarmuka](01-foundation.md) | 14 | Buka `/login` tanpa sesi aktif. Periksa tampilan awal, indikator loading dan respons tombol. |
 | [Login dan sesi](02-authentication.md) | 12 | Uji dua jalur login dengan identitas uji berizin dan pastikan akun lokal tidak dialihkan ke provider saat password salah. |
 | [Onboarding dan persetujuan](03-onboarding.md) | 11 | Utamakan jalur pending hingga keputusan. |
 | [Profil dan pengaturan](04-account.md) | 16 | Uji /account dan /account/settings dengan role berbeda. |
