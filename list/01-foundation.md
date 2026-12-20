@@ -78,3 +78,14 @@ Frontend `bd95db5` dan backend `5843bef`, development lokal dengan SQLite sement
 Pemeriksa pelaksana Codex. Penerimaan pemilik masih terbuka.
 
 **Uji ulang FND-007 (frontend `17a5d52`, backend `5843bef`).** Uji Chrome DevTools dengan akun sintetis lokal mencatat tepat satu GET `200` untuk masing-masing Devices, History, dan Preferences pada pembukaan pertama Settings di 390×844 dengan koneksi normal serta 1440×900 dengan Slow 3G. Back/Forward pada mobile dan perpindahan ke panel Security serta Preferences pada desktop tidak menambah request tersebut. Lint, pemeriksaan TypeScript dan build produksi frontend lulus.
+
+### Pelengkap QA 01.04 pada viewport lg
+
+Chrome DevTools MCP pada Chromium headless 1152×800 CSS px, frontend `ff27bb1` dan backend `5843bef`. Portal development loopback dengan SQLite sementara dan akun admin lokal sintetis `root`. Pemeriksa pelaksana Codex.
+
+| ID | Skenario dan hasil |
+|---|---|
+| FND-001–002 | Pada koneksi normal dan Slow 3G, Home, Account, dan Settings berpindah dalam dokumen yang sama. Navbar tetap setinggi 56 px, tombol Account tetap di posisi yang sama, dan tidak ada overflow horizontal pada sampel. Back dari Settings kembali ke Account, lalu logo dari Account membuka Home. |
+| FND-002, FND-004 | **Temuan terbuka.** Home → Account → Settings, ciutkan sidebar dengan Hide menu labels, buka kembali dengan Show menu labels, lalu klik logo Creative Universe. Browser tetap di `/account/settings` pada koneksi normal dan Slow 3G. Tautan memiliki tujuan `/` dan dapat dijangkau penunjuk pada inspeksi. Pada uji pembanding tanpa mengubah sidebar, logo membuka Home baik setelah Settings dibuka dari Account maupun dari menu Account di Home. |
+| FND-003–004 | Menu Account tampil sebagai popover. Escape menutup menu dan mengembalikan fokus ke tombol Account. Sidebar Settings dapat diciutkan dan dibuka kembali. |
+| FND-005 | Pada pembukaan langsung Account di Slow 3G, sampel awal menampilkan skeleton. Skeleton hilang setelah profil siap tanpa perubahan ukuran navbar atau posisi logo. Saat profil sudah ada di cache, skeleton Account tidak tampil. |
